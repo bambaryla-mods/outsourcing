@@ -1,0 +1,12 @@
+# Tasks
+- [ ] 1. Repo scaffold: git init, About.xml, LoadFolders.xml, README, LICENSE, openspec docs, csproj, empty build to 1.7/Assemblies
+- [ ] 2. Defs: MainButtonDef (OS_Outsourcing), HistoryEventDefs (OS_ColonistDiedOnJob, OS_ContractBroken); OS_DefOf; Tuning (full constant set); Keyed strings
+- [ ] 3. ContractDef XML schema + 22 shipped contract defs + Fit/HardReqsMet scoring
+- [ ] 4. ContractOffer + GameComponent_Outsourcing: offer pool (local/distant), refresh cadence, expiry, ExposeData
+- [ ] 5. MainTabWindow_Outsourcing: offers list, comms-console gate, danger/odds display
+- [ ] 6. Dialog_Assign + Mothball: eligibility, world-pawn round trip, Deployment records
+- [ ] 7. Deliveries: per-contract pay accrual, pod + courier-walk shipments, letters
+- [ ] 8. Danger events: daily minor/serious/death/conversion rolls, employer hostile/defeated pass, goodwill
+- [ ] 9. Break/notice/recall: Dialog_Recall, fee vs notice, per-contract return menu, return arrivals
+- [ ] 10. Debug actions: reroll offers, force deliveries and events, finish returns, log state
+- [ ] 11. In-game verification of every scenario (save/load, hostile employer, unaffordable fee, console gate, caravan-only colony, XML-added contract type)
