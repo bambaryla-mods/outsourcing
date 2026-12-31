@@ -11,6 +11,7 @@ namespace Outsourcing
         private const float ColumnGap = 16f;
 
         private Vector2 offersScroll;
+        private Vector2 deployedScroll;
 
         public override Vector2 InitialSize => new Vector2(1100f, 640f);
 
@@ -58,39 +59,78 @@ namespace Outsourcing
             var row = new Rect(0f, 0f, viewRect.width, RowHeight);
             foreach (ContractOffer offer in offers)
             {
-                DrawOfferRow(row, offer, hasConsole);
+                DrawOfferRow(row, offer, hasConsole, comp);
                 row.y += RowHeight;
             }
             Widgets.EndScrollView();
         }
 
-        private void DrawOfferRow(Rect row, ContractOffer offer, bool hasConsole)
+        private void DrawOfferRow(Rect row, ContractOffer offer, bool hasConsole, GameComponent_Outsourcing comp)
         {
             ContractDef d = offer.def;
             string employer = offer.employer != null ? offer.employer.Name : "OS_DistantEmployer".Translate();
-            Widgets.Label(new Rect(row.x, row.y, row.width, 20f), d.label + " — " + employer);
+            Rect textRect = row.LeftPartPixels(row.width - 130f);
+            Widgets.Label(new Rect(textRect.x, row.y, textRect.width, 20f), d.label + " — " + employer);
 
             GUI.color = Color.grey;
             string details = DangerLabel(d)
-                + " · " + "OS_Slots".Translate(comp_SlotsUsed(offer), offer.slots)
+                + " · " + "OS_Slots".Translate(comp.SlotsUsed(offer), offer.slots)
                 + " · " + "OS_PayLine".Translate(d.payPerPawnPerDelivery + " " + d.payThing.LabelCap, d.deliveryIntervalDays)
                 + " · " + "OS_Expires".Translate((offer.expireTick - Find.TickManager.TicksGame).ToStringTicksToPeriod());
-            Widgets.Label(new Rect(row.x, row.y + 22f, row.width, 20f), details);
+            Widgets.Label(new Rect(textRect.x, row.y + 22f, textRect.width, 20f), details);
             GUI.color = Color.white;
 
-            TooltipHandler.TipRegion(row, new TipSignal(OddsTooltip(d) + "\n\n" + d.description, offer.GetHashCode()));
-        }
+            TooltipHandler.TipRegion(textRect, new TipSignal(OddsTooltip(d) + "\n\n" + d.description, offer.GetHashCode()));
 
-        /// <summary>Placeholder until deployments carry their offer (Task 6).</summary>
-        private static int comp_SlotsUsed(ContractOffer offer) => 0;
+            var sendRect = new Rect(row.xMax - 120f, row.y + 10f, 120f, 30f);
+            if (Widgets.ButtonText(sendRect, "OS_Send".Translate()))
+            {
+                Find.WindowStack.Add(new Dialog_Assign(offer, Find.CurrentMap));
+            }
+            if (!hasConsole || comp.SlotsUsed(offer) >= offer.slots)
+            {
+                GUI.color = new Color(0f, 0f, 0f, 0.5f);
+                GUI.DrawTexture(sendRect, BaseContent.WhiteTex);
+                GUI.color = Color.white;
+                TooltipHandler.TipRegion(sendRect,
+                    new TipSignal(!hasConsole ? "OS_NoConsole".Translate() : "OS_Full".Translate(), sendRect.GetHashCode()));
+            }
+        }
 
         private void DrawDeployed(Rect rect, GameComponent_Outsourcing comp)
         {
             Text.Font = GameFont.Medium;
             Widgets.Label(rect.TopPartPixels(30f), "OS_DeployedHeader".Translate());
             Text.Font = GameFont.Small;
-            // Deployment rows land with Task 6.
-            _ = comp;
+
+            var deployed = comp.Deployments;
+            Rect listRect = rect.BottomPartPixels(rect.height - 34f);
+            if (deployed.Count == 0)
+            {
+                GUI.color = Color.grey;
+                Widgets.Label(listRect.TopPartPixels(30f), "OS_DeployedNone".Translate());
+                GUI.color = Color.white;
+                return;
+            }
+
+            float viewHeight = deployed.Count * RowHeight;
+            var viewRect = new Rect(0f, 0f, listRect.width - 16f, viewHeight);
+            Widgets.BeginScrollView(listRect, ref deployedScroll, viewRect);
+            var row = new Rect(0f, 0f, viewRect.width, RowHeight);
+            int now = Find.TickManager.TicksGame;
+            foreach (Deployment d in deployed)
+            {
+                if (d.Def == null || d.pawn == null) continue;
+                string employer = d.Offer.employer != null ? d.Offer.employer.Name : "OS_DistantEmployer".Translate();
+                Widgets.Label(new Rect(row.x, row.y, row.width, 20f), d.pawn.LabelShortCap + " — " + d.Def.label + " (" + employer + ")");
+                GUI.color = Color.grey;
+                Widgets.Label(new Rect(row.x, row.y + 22f, row.width, 20f),
+                    "OS_DeployedDetail".Translate(d.payDelivered, d.Def.payThing.LabelCap, (now - d.startTick).ToStringTicksToPeriod(), DangerLabel(d.Def)));
+                GUI.color = Color.white;
+                TooltipHandler.TipRegion(row, new TipSignal(OddsTooltip(d.Def), d.pawn.thingIDNumber));
+                row.y += RowHeight;
+            }
+            Widgets.EndScrollView();
         }
 
         public static string DangerLabel(ContractDef d) =>

@@ -15,4 +15,21 @@
   <OS_Expires>Expires in {0}</OS_Expires>
   <OS_PayLine>Pays {0} every {1} days per worker</OS_PayLine>
 
+  <!-- Assignment -->
+  <OS_Send>Send workers</OS_Send>
+  <OS_Full>All slots filled</OS_Full>
+  <OS_AssignTitle>{0} for {1}</OS_AssignTitle>
+  <OS_AssignHeader>Slots left: {0} · {1} · one pay delivery every {2} days while workers are out there.</OS_AssignHeader>
+  <OS_NoEligible>No eligible colonists on this map. Only free, adult, walking colonists can be sent.</OS_NoEligible>
+  <OS_FitPay>Fit {0} · earns {1} per delivery</OS_FitPay>
+  <OS_PoorFit>Poor fit ({0})</OS_PoorFit>
+  <OS_HardReqFail>Missing required skill</OS_HardReqFail>
+  <OS_FitDetail>Fit {0}.\nValued skills:\n{1}</OS_FitDetail>
+  <OS_ConfirmSend>Send {0} worker(s)</OS_ConfirmSend>
+  <OS_Cancel>Cancel</OS_Cancel>
+
+  <!-- Deployed list -->
+  <OS_DeployedNone>Nobody is working abroad right now.</OS_DeployedNone>
+  <OS_DeployedDetail>Paid {0} {1} so far · away {2} · {3}</OS_DeployedDetail>
+
 </LanguageData>

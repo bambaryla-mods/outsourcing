@@ -50,5 +50,18 @@ namespace Outsourcing
             if (f == null || change == 0 || f.IsPlayer || f.defeated) return;
             f.TryAffectGoodwillWith(Faction.OfPlayer, change, canSendMessage: true, canSendHostilityLetter: true, reason, target);
         }
+
+        /// <summary>Silver in orbital trade beacon range.</summary>
+        public static int BeaconSilver(Map map) =>
+            map == null ? 0 : TradeUtility.AllLaunchableThingsForTrade(map).Where(t => t.def == ThingDefOf.Silver).Sum(t => t.stackCount);
+
+        /// <summary>Charges silver from beacon range; false (and no charge) when there is not enough.</summary>
+        public static bool ChargeSilver(Map map, int amount)
+        {
+            if (amount <= 0) return true;
+            if (BeaconSilver(map) < amount) return false;
+            TradeUtility.LaunchSilver(map, amount);
+            return true;
+        }
     }
 }
