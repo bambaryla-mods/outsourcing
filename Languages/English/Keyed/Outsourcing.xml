@@ -50,6 +50,8 @@
   <OS_EmployerDefeatedLabel>Contracts ended: employer destroyed</OS_EmployerDefeatedLabel>
   <OS_EmployerDefeatedText>{EMPLOYER} is no more. There is nobody left to work for; all of its workers are being sent home:\n{PAWNS}</OS_EmployerDefeatedText>
   <!-- Recall -->
+  <OS_DefRemovedLabel>{PAWN_label} sent home</OS_DefRemovedLabel>
+  <OS_DefRemovedText>{PAWN_label}'s contract no longer exists (a mod was removed or changed). They have been sent home with everything they carry.</OS_DefRemovedText>
   <OS_Recall>Recall</OS_Recall>
   <OS_RecallTitle>Recall {PAWN_label} from the {JOB} job</OS_RecallTitle>
   <OS_PenaltyHeader>Breaking the contract</OS_PenaltyHeader>

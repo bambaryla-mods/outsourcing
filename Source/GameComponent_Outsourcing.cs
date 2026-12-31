@@ -107,11 +107,25 @@ namespace Outsourcing
             catch (Exception e) { Log.Error("[Outsourcing] Contract tick failed: " + e); }
         }
 
-        /// <summary>Per-deployment simulation: cleanup, danger rolls, employer checks, pay deliveries, courier handovers.</summary>
+        /// <summary>Per-deployment simulation: cleanup, def-removal rescue, danger rolls, employer checks, pay deliveries, courier handovers.</summary>
         private void TickDeployments(int now)
         {
             deployments.RemoveAll(d => d.Gone);
             offers.RemoveAll(o => o.def == null || (o.expireTick <= now && SlotsUsed(o) == 0));
+
+            // A contract def removed by a mod would strand the worker invisible forever: send them home instead (Review Focus 1).
+            foreach (Deployment d in deployments.Where(x => x.Def == null && x.pawn != null).ToList())
+            {
+                Map map = (d.map != null && Find.Maps.Contains(d.map)) ? d.map : Find.AnyPlayerHomeMap;
+                if (map == null) break; // hold and retry
+                d.pendingReturn = ReturnKind.Shuttle;
+                try { Mothball.Receive(d, map); }
+                catch (Exception e) { Log.Error("[Outsourcing] Def-removal rescue failed: " + e); }
+                Find.LetterStack.ReceiveLetter("OS_DefRemovedLabel".Translate(d.pawn.Named("PAWN")),
+                    "OS_DefRemovedText".Translate(d.pawn.Named("PAWN")),
+                    LetterDefOf.NeutralEvent, new LookTargets(d.pawn));
+                RemoveDeployment(d);
+            }
 
             // Local employers that turned hostile or died end their contracts at once (Review Focus 2).
             foreach (var g in deployments.Where(x => x.Offer?.employer != null).GroupBy(x => x.offerId).ToList())

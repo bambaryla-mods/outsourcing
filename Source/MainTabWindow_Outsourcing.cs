@@ -82,16 +82,15 @@ namespace Outsourcing
 
             TooltipHandler.TipRegion(textRect, new TipSignal(OddsTooltip(d) + "\n\n" + d.description, offer.GetHashCode()));
 
+            // Real gate: the button is inert without a usable console or with all slots filled (the tooltip says why).
             var sendRect = new Rect(row.xMax - 120f, row.y + 10f, 120f, 30f);
-            if (Widgets.ButtonText(sendRect, "OS_Send".Translate()))
+            bool full = comp.SlotsUsed(offer) >= offer.slots;
+            if (Widgets.ButtonText(sendRect, "OS_Send".Translate(), active: hasConsole && !full))
             {
                 Find.WindowStack.Add(new Dialog_Assign(offer, Find.CurrentMap));
             }
-            if (!hasConsole || comp.SlotsUsed(offer) >= offer.slots)
+            if (!hasConsole || full)
             {
-                GUI.color = new Color(0f, 0f, 0f, 0.5f);
-                GUI.DrawTexture(sendRect, BaseContent.WhiteTex);
-                GUI.color = Color.white;
                 TooltipHandler.TipRegion(sendRect,
                     new TipSignal(!hasConsole ? "OS_NoConsole".Translate() : "OS_Full".Translate(), sendRect.GetHashCode()));
             }
@@ -165,10 +164,10 @@ namespace Outsourcing
         {
             int tier = (int)d.danger;
             return "OS_OddsTooltip".Translate(
-                Pct(Tuning.MinorInjuryPerDay[tier]),
-                Pct(Tuning.SeriousInjuryPerDay[tier]),
-                Pct(Tuning.DeathPerDay[tier]),
-                Pct(Tuning.ConversionPerDay[tier]));
+                Pct(Tuning.MinorInjuryPerDay[tier]).Named("MINOR"),
+                Pct(Tuning.SeriousInjuryPerDay[tier]).Named("SERIOUS"),
+                Pct(Tuning.DeathPerDay[tier]).Named("DEATH"),
+                Pct(Tuning.ConversionPerDay[tier]).Named("CONV"));
         }
 
         private static string Pct(float odds) => (odds * 100f).ToString("0.###") + "%";

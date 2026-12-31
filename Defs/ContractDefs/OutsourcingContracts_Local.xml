@@ -48,7 +48,7 @@
     <minSlots>3</minSlots>
     <maxSlots>5</maxSlots>
     <danger>Safe</danger>
-    <payThing>RawStrawberries</payThing>
+    <payThing>RawBerries</payThing>
     <payPerPawnPerDelivery>50</payPerPawnPerDelivery>
     <deliveryIntervalDays>3</deliveryIntervalDays>
     <weights>

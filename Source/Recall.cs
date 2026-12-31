@@ -27,12 +27,15 @@ namespace Outsourcing
         /// <summary>The silver fee for breaking a contract outright (waiving the notice period).</summary>
         public static int FeeFor(Deployment d) => Tuning.BreakFeeDaysOfPay * d.PayPerDelivery;
 
-        /// <summary>Breaks the contract: pays the fee (or leaves the pawn on notice) and schedules the return.</summary>
+        /// <summary>Breaks the contract: pays the fee (or leaves the pawn on notice), charges the chosen return method, and schedules the return.</summary>
         public static void Break(Deployment d, bool payFee, ReturnOption option, Map map)
         {
             ContractOffer offer = d.Offer;
             if (offer == null) return;
             int now = Find.TickManager.TicksGame;
+
+            // The chosen return method is paid first; if it cannot be charged nothing happens.
+            if (option != null && option.silverPerPawn > 0 && !OutsourcingUtility.ChargeSilver(map, option.silverPerPawn)) return;
 
             if (payFee)
             {
