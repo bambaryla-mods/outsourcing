@@ -41,7 +41,7 @@ namespace Outsourcing
             // Title (y 0..32), header (y 34..76), list (y 80..H-64), footer buttons (bottom 44).
             Rect headRect = new Rect(inRect.x, inRect.y + 34f, inRect.width, 42f);
             GUI.color = Color.grey;
-            Widgets.Label(headRect, "OS_AssignHeader".Translate(slotsLeft, MainTabWindow_Outsourcing.DangerLabel(d), d.deliveryIntervalDays));
+            Widgets.Label(headRect, "OS_AssignHeader".Translate(slotsLeft, Dialog_Outsourcing.DangerLabel(d), d.deliveryIntervalDays));
             GUI.color = Color.white;
 
             Rect listRect = new Rect(inRect.x, inRect.y + 80f, inRect.width, inRect.height - 80f - 64f);
@@ -110,7 +110,7 @@ namespace Outsourcing
 
             TooltipHandler.TipRegion(row, new TipSignal(
                 "OS_FitDetail".Translate(Pct(fit), d.weights?.Select(w => w.skill.LabelCap + " " + w.weight).ToLineList() ?? "-")
-                + "\n" + MainTabWindow_Outsourcing.OddsTooltip(d), p.thingIDNumber));
+                + "\n" + Dialog_Outsourcing.OddsTooltip(d), p.thingIDNumber));
         }
 
         private static string Pct(float v) => (v * 100f).ToString("0") + "%";

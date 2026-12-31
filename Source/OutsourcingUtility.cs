@@ -8,16 +8,6 @@ namespace Outsourcing
 {
     public static class OutsourcingUtility
     {
-        /// <summary>Any spawned comms console (vanilla or modded subclass) on the map that can be used right now.</summary>
-        public static bool HasUsableConsole(Map map)
-        {
-            if (map == null) return false;
-            foreach (Building b in map.listerBuildings.allBuildingsColonist)
-                if (b is Building_CommsConsole console && console.CanUseCommsNow)
-                    return true;
-            return false;
-        }
-
         /// <summary>Factions with a settlement within LocalRadius tiles of any player map.</summary>
         public static List<Faction> LocalEmployerFactions()
         {

@@ -8,7 +8,7 @@
 	</supportedVersions>
 	<description>Send your colonists to work for others on indefinite contracts.
 
-An Outsourcing tab lists job offers from nearby settlements and distant off-world employers: shepherds, miners, doctors, mercenaries, fleet crews and more. Send colonists whose skills fit the job and receive regular pay deliveries in silver or goods. Each contract states its danger up front - workers can come home injured, not come home at all, or make a new life out there and never return. Break a contract any time for a fee or a notice period, and pay extra to bring people home faster by shuttle or skip gate.
+An "Outsourcing" button on every comms console opens a job board with offers from nearby settlements and distant off-world employers: shepherds, miners, doctors, mercenaries, fleet crews and more. Send colonists whose skills fit the job and receive regular pay deliveries in silver or goods. Each contract states its danger up front - workers can come home injured, not come home at all, or make a new life out there and never return. Break a contract any time for a fee or a notice period, and pay extra to bring people home faster by shuttle or skip gate.
 
 Contract types are plain XML, so the pool can be extended without any code.</description>
 </ModMetaData>

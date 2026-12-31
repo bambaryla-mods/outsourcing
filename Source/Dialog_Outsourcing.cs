@@ -4,9 +4,10 @@ using Verse;
 
 namespace Outsourcing
 {
-    /// <summary>The Outsourcing main tab: an orbital scene with the offers and workers over it.</summary>
+    /// <summary>The Outsourcing window (opened from a comms console gizmo): an orbital
+    /// scene with the offers and workers over it.</summary>
     [StaticConstructorOnStartup]
-    public class MainTabWindow_Outsourcing : MainTabWindow
+    public class Dialog_Outsourcing : Window
     {
         private const float RowHeight = 46f;
         private const float PanelX = 18f;
@@ -20,13 +21,22 @@ namespace Outsourcing
 
         private Vector2 offersScroll;
         private Vector2 deployedScroll;
+        private readonly Map map;
 
         public override Vector2 InitialSize => new Vector2(1100f, 640f);
+
+        public Dialog_Outsourcing(Map map)
+        {
+            this.map = map;
+            doCloseX = true;
+            forcePause = true;
+            absorbInputAroundWindow = true;
+            closeOnClickedOutside = false;
+        }
 
         public override void DoWindowContents(Rect inRect)
         {
             GameComponent_Outsourcing comp = GameComponent_Outsourcing.Instance;
-            bool hasConsole = OutsourcingUtility.HasUsableConsole(Find.CurrentMap);
 
             // The orbital scene: planet lower right, the fleet nearby. Plain dark if the texture is gone.
             if (Background != null) GUI.DrawTexture(inRect, Background);
@@ -37,15 +47,7 @@ namespace Outsourcing
                 GUI.color = Color.white;
             }
 
-            float topHeight = hasConsole ? 40f : 70f;
-            if (!hasConsole)
-            {
-                GUI.color = ColorLibrary.RedReadable;
-                Widgets.Label(new Rect(inRect.x, inRect.y, inRect.width, 60f), "OS_NoConsole".Translate());
-                GUI.color = Color.white;
-            }
-
-            var offersRect = new Rect(inRect.x + PanelX, inRect.y + topHeight, PanelWidth, OffersHeight);
+            var offersRect = new Rect(inRect.x + PanelX, inRect.y + 18f, PanelWidth, OffersHeight);
             float deployedTop = offersRect.yMax + 24f;
             var deployedRect = new Rect(inRect.x + PanelX, deployedTop, PanelWidth,
                 Mathf.Max(120f, inRect.yMax - deployedTop - 18f));
@@ -63,7 +65,7 @@ namespace Outsourcing
             DrawPointerCaption((shipAnchor + offersEdge) / 2f, "OS_PtrOffers".Translate());
             DrawPointerCaption((planetAnchor + workersEdge) / 2f, "OS_PtrLocals".Translate());
 
-            DrawOffers(offersRect.ContractedBy(6f), comp, hasConsole);
+            DrawOffers(offersRect.ContractedBy(6f), comp);
             DrawDeployed(deployedRect.ContractedBy(6f), comp);
         }
 
@@ -106,7 +108,7 @@ namespace Outsourcing
             Text.Anchor = TextAnchor.UpperLeft;
         }
 
-        private void DrawOffers(Rect rect, GameComponent_Outsourcing comp, bool hasConsole)
+        private void DrawOffers(Rect rect, GameComponent_Outsourcing comp)
         {
             Text.Font = GameFont.Medium;
             Widgets.Label(rect.TopPartPixels(30f), "OS_OffersHeader".Translate());
@@ -128,13 +130,13 @@ namespace Outsourcing
             var row = new Rect(0f, 0f, viewRect.width, RowHeight);
             foreach (ContractOffer offer in offers)
             {
-                DrawOfferRow(row, offer, hasConsole, comp);
+                DrawOfferRow(row, offer, comp);
                 row.y += RowHeight;
             }
             Widgets.EndScrollView();
         }
 
-        private void DrawOfferRow(Rect row, ContractOffer offer, bool hasConsole, GameComponent_Outsourcing comp)
+        private void DrawOfferRow(Rect row, ContractOffer offer, GameComponent_Outsourcing comp)
         {
             ContractDef d = offer.def;
             string employer = offer.employer != null ? offer.employer.Name : "OS_DistantEmployer".Translate();
@@ -151,17 +153,15 @@ namespace Outsourcing
 
             TooltipHandler.TipRegion(textRect, new TipSignal(OddsTooltip(d) + "\n\n" + d.description, offer.GetHashCode()));
 
-            // Real gate: the button is inert without a usable console or with all slots filled (the tooltip says why).
             var sendRect = new Rect(row.xMax - 120f, row.y + 10f, 120f, 30f);
             bool full = comp.SlotsUsed(offer) >= offer.slots;
-            if (Widgets.ButtonText(sendRect, "OS_Send".Translate(), active: hasConsole && !full))
+            if (Widgets.ButtonText(sendRect, "OS_Send".Translate(), active: !full))
             {
-                Find.WindowStack.Add(new Dialog_Assign(offer, Find.CurrentMap));
+                Find.WindowStack.Add(new Dialog_Assign(offer, map));
             }
-            if (!hasConsole || full)
+            if (full)
             {
-                TooltipHandler.TipRegion(sendRect,
-                    new TipSignal(!hasConsole ? "OS_NoConsole".Translate() : "OS_Full".Translate(), sendRect.GetHashCode()));
+                TooltipHandler.TipRegion(sendRect, new TipSignal("OS_Full".Translate(), sendRect.GetHashCode()));
             }
         }
 

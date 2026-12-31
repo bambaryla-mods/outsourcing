@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <LanguageData>
 
+  <!-- Console gizmo -->
+  <OS_OpenOutsourcing>Outsourcing</OS_OpenOutsourcing>
+  <OS_OpenOutsourcingDesc>Browse job offers from nearby settlements and distant off-world employers, and manage colonists working abroad.</OS_OpenOutsourcingDesc>
+
   <!-- Tab -->
-  <OS_NoConsole>No usable comms console. Offers can be viewed, but not taken - build and power a comms console to send colonists abroad.</OS_NoConsole>
   <OS_OffersHeader>Offers</OS_OffersHeader>
   <OS_DeployedHeader>Working abroad</OS_DeployedHeader>
   <OS_DistantEmployer>distant employer</OS_DistantEmployer>
