@@ -23,16 +23,22 @@ img = scaled.crop((0, top, W, top + H))
 d = ImageDraw.Draw(img)
 
 font_path = next((p for p in FONT_CANDIDATES if os.path.exists(p)), None)
-F_TITLE = ImageFont.truetype(font_path, 74) if font_path else ImageFont.load_default(size=74)
-F_SMALL = ImageFont.truetype(font_path, 24) if font_path else ImageFont.load_default(size=24)
 
 # "Outsourcing" centered near the top, white with a dark RimWorld-ish drop shadow.
+# The font is wide; shrink the title until it fits the canvas with side margins.
 title = "Outsourcing"
+size = 74
+while size > 20:
+    F_TITLE = ImageFont.truetype(font_path, size) if font_path else ImageFont.load_default(size=size)
+    if d.textlength(title, font=F_TITLE) <= W - 36:
+        break
+    size -= 2
 tx = (W - d.textlength(title, font=F_TITLE)) / 2
 d.text((tx + 3, 21 + 3), title, font=F_TITLE, fill=(10, 12, 20))
 d.text((tx, 21), title, font=F_TITLE, fill=(240, 240, 245))
 
 # "by Bamba" in the bottom left corner.
+F_SMALL = ImageFont.truetype(font_path, 24) if font_path else ImageFont.load_default(size=24)
 byline = "by Bamba"
 d.text((17, H - 34 + 2), byline, font=F_SMALL, fill=(10, 12, 20))
 d.text((15, H - 34), byline, font=F_SMALL, fill=(205, 210, 220))
