@@ -37,4 +37,17 @@
   <OS_DeliveryText>Pay from {EMPLOYER}: {AMOUNT} {THING}.</OS_DeliveryText>
   <OS_DeliveryCourier>\n{COURIER_label} carried it in and will hand it over.</OS_DeliveryCourier>
 
+  <!-- Danger events -->
+  <OS_SeriousInjuryLabel>{PAWN_label} badly hurt abroad</OS_SeriousInjuryLabel>
+  <OS_SeriousInjuryText>{PAWN_label} was seriously injured working the {JOB} job and is being shipped home. The contract is over and the pay has stopped.</OS_SeriousInjuryText>
+  <OS_DeathLabel>{PAWN_label} died on the job</OS_DeathLabel>
+  <OS_DeathText>{PAWN_label} was killed working the {JOB} job. The body is not coming home.</OS_DeathText>
+  <OS_ConversionLabel>{PAWN_label} is not coming back</OS_ConversionLabel>
+  <OS_ConversionText>{PAWN_label} has made a new life out there working the {JOB} job, and is staying with the employer for good.</OS_ConversionText>
+  <OS_ConversionGift>They left a parting gift: {AMOUNT} {THING} will ride the next delivery.</OS_ConversionGift>
+  <OS_EmployerHostileLabel>Contracts ended: employer hostile</OS_EmployerHostileLabel>
+  <OS_EmployerHostileText>{EMPLOYER} has turned hostile. All workers on its contracts are being sent home on its regular transports:\n{PAWNS}</OS_EmployerHostileText>
+  <OS_EmployerDefeatedLabel>Contracts ended: employer destroyed</OS_EmployerDefeatedLabel>
+  <OS_EmployerDefeatedText>{EMPLOYER} is no more. There is nobody left to work for; all of its workers are being sent home:\n{PAWNS}</OS_EmployerDefeatedText>
+
 </LanguageData>

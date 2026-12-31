@@ -38,7 +38,8 @@ namespace Outsourcing
             if (map == null) return; // whole colony caravanning: hold and retry (Review Focus 5)
 
             List<Deployment> working = group.Where(x => !x.returning).ToList();
-            int amount = working.Sum(x => x.PayPerDelivery);
+            int amount = working.Sum(x => x.PayPerDelivery) + offer.giftPending;
+            offer.giftPending = 0;
             List<Thing> things = MakeThings(d.payThing, amount);
             string employer = offer.employer != null ? offer.employer.Name : "OS_DistantEmployer".Translate();
             bool byPod = offer.IsDistant || (offer.employer?.def?.techLevel ?? TechLevel.Undefined) >= TechLevel.Spacer;

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using RimWorld;
 using Verse;
 
 namespace Outsourcing
@@ -38,6 +39,8 @@ namespace Outsourcing
         }
 
         public void AddCourier(CourierDelivery c) => couriers.Add(c);
+
+        public void RemoveDeployment(Deployment d) => deployments.Remove(d);
 
         /// <summary>Sends the given pawns on the offer (mothballs them) and returns the deployments created.</summary>
         public List<Deployment> Deploy(ContractOffer offer, List<Pawn> pawns, Map map)
@@ -90,18 +93,40 @@ namespace Outsourcing
             catch (Exception e) { Log.Error("[Outsourcing] Contract tick failed: " + e); }
         }
 
-        /// <summary>Per-deployment simulation: cleanup, pay deliveries, courier handovers.</summary>
+        /// <summary>Per-deployment simulation: cleanup, danger rolls, employer checks, pay deliveries, courier handovers.</summary>
         private void TickDeployments(int now)
         {
             deployments.RemoveAll(d => d.Gone);
             offers.RemoveAll(o => o.def == null || (o.expireTick <= now && SlotsUsed(o) == 0));
+
+            // Local employers that turned hostile or died end their contracts at once (Review Focus 2).
+            foreach (var g in deployments.Where(x => x.Offer?.employer != null).GroupBy(x => x.offerId).ToList())
+            {
+                List<Deployment> group = g.ToList();
+                Faction employer = group[0].Offer.employer;
+                if (employer.defeated || employer.HostileTo(Faction.OfPlayer))
+                {
+                    try { DangerEvents.EmployerGone(group); }
+                    catch (Exception e) { Log.Error("[Outsourcing] Employer pass failed: " + e); }
+                }
+            }
+
+            // One danger roll per deployment per day.
+            foreach (Deployment d in deployments.Where(x => !x.returning).ToList())
+            {
+                try { DangerEvents.TickDanger(d, now); }
+                catch (Exception e) { Log.Error("[Outsourcing] Danger roll failed: " + e); }
+            }
 
             // Pay deliveries: one shipment per offer, pooled over its working (not returning) deployments.
             foreach (var g in deployments.Where(x => !x.returning && x.Offer?.def != null).GroupBy(x => x.offerId).ToList())
             {
                 List<Deployment> group = g.ToList();
                 if (group.Min(x => x.nextDeliveryTick) <= now)
-                    Deliveries.DeliverDue(group, now);
+                {
+                    try { Deliveries.DeliverDue(group, now); }
+                    catch (Exception e) { Log.Error("[Outsourcing] Delivery failed: " + e); }
+                }
             }
 
             // Couriers hand over their goods half a day after walking in.
