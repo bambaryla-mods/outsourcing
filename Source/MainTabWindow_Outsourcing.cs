@@ -5,6 +5,7 @@ using Verse;
 namespace Outsourcing
 {
     /// <summary>The Outsourcing main tab: an orbital scene with the offers and workers over it.</summary>
+    [StaticConstructorOnStartup]
     public class MainTabWindow_Outsourcing : MainTabWindow
     {
         private const float RowHeight = 46f;

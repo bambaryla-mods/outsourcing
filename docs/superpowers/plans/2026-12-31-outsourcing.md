@@ -135,10 +135,10 @@ Commit: `Outsourcing: defs, tuning, translations`.
 
 - [ ] **Step 1: The XML schema**
 
-Pinned shape (one def per contract type; `skill` values are vanilla SkillDef defNames: Shooting, Melee, Construction, Mining, Cooking, Plants, Animals, Crafting, Artistic, Medicine, Social, Intellectual):
+Pinned shape (one def per contract type; `skill` values are vanilla SkillDef defNames: Shooting, Melee, Construction, Mining, Cooking, Plants, Animals, Crafting, Artistic, Medicine, Social, Intellectual). Note: RimWorld 1.7's def loader only resolves short type names for vanilla namespaces, so the node name is namespace-qualified (`<Outsourcing.ContractDef>`), the same convention as Expeditions and Beyond Our Reach:
 
 ```xml
-<ContractDef>
+<Outsourcing.ContractDef>
   <defName>OS_FleetCrew</defName>
   <label>war fleet crew</label>
   <description>Short flavor sentence shown on the offer card.</description>
@@ -161,7 +161,7 @@ Pinned shape (one def per contract type; `skill` values are vanilla SkillDef def
     <li><kind>Shuttle</kind><days>2</days><silverPerPawn>0</silverPerPawn></li>
     <li><kind>Skip</kind><days>0</days><silverPerPawn>1500</silverPerPawn></li>
   </returns>
-</ContractDef>
+</Outsourcing.ContractDef>
 ```
 
 - [ ] **Step 2: The shipped contract set (initial balance values)**

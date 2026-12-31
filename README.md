@@ -5,7 +5,7 @@ A RimWorld 1.7 mod. Send your colonists to work for others on indefinite contrac
 ## What it does
 
 - A new **Outsourcing** main tab lists rotating job offers from two pools: real settlements near you on the world map, and distant off-world employers (war fleets, spacer cities, orbital stations) that exist only as flavor. Taking offers requires a comms console.
-- Every contract is a plain XML `ContractDef` — skills with weights, hard requirements, slots, danger tier, pay form and return methods. The mod ships 22 types (shepherds, doctors, nurses, teachers, bounty hunters, fleet crew, corvette captain...), and more can be added with XML alone.
+- Every contract is a plain XML def (`<Outsourcing.ContractDef>`) — skills with weights, hard requirements, slots, danger tier, pay form and return methods. The mod ships 22 types (shepherds, doctors, nurses, teachers, bounty hunters, fleet crew, corvette captain...), and more can be added with XML alone (note: RimWorld 1.7 requires the namespace-qualified node name, so write `<Outsourcing.ContractDef>` even in your own mod).
 - You send free colonists on indefinite contracts. Fit matters: weak candidates are rejected or earn less, strong fits earn a bonus. Colonists are mothballed off-screen while away — no needs, no mood, no rescue missions.
 - Employers deliver pay every few days: caravans or pods with silver, steel, milk, medicine, whatever the contract pays in.
 - Each contract shows its danger tier and the exact odds up front. Workers can come home scarred, be shipped home badly wounded, die on the job, or - rarely - stay out there forever.

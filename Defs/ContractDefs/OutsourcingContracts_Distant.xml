@@ -3,7 +3,7 @@
 
   <!-- Distant contracts: off-world employers that exist only as flavor. Shuttle (or skip) returns; no walking home from orbit. -->
 
-  <ContractDef>
+  <Outsourcing.ContractDef>
     <defName>OS_OrbitalTechs</defName>
     <label>orbital station technicians</label>
     <description>An orbital station wants technicians for its life support and machine decks.</description>
@@ -23,9 +23,9 @@
       <li><kind>Shuttle</kind><days>1</days><silverPerPawn>0</silverPerPawn></li>
       <li><kind>Skip</kind><days>0</days><silverPerPawn>800</silverPerPawn></li>
     </returns>
-  </ContractDef>
+  </Outsourcing.ContractDef>
 
-  <ContractDef>
+  <Outsourcing.ContractDef>
     <defName>OS_SalvageCrew</defName>
     <label>salvage crew</label>
     <description>A wreck-hauling outfit wants cutters and riggers to strip derelicts in the debris belt.</description>
@@ -44,9 +44,9 @@
       <li><kind>Shuttle</kind><days>1</days><silverPerPawn>0</silverPerPawn></li>
       <li><kind>Skip</kind><days>0</days><silverPerPawn>800</silverPerPawn></li>
     </returns>
-  </ContractDef>
+  </Outsourcing.ContractDef>
 
-  <ContractDef>
+  <Outsourcing.ContractDef>
     <defName>OS_SpacerArtisans</defName>
     <label>spacer city artisans</label>
     <description>A spacer city workshop takes master artisans for its prestige commissions.</description>
@@ -66,9 +66,9 @@
       <li><kind>Shuttle</kind><days>1</days><silverPerPawn>0</silverPerPawn></li>
       <li><kind>Skip</kind><days>0</days><silverPerPawn>800</silverPerPawn></li>
     </returns>
-  </ContractDef>
+  </Outsourcing.ContractDef>
 
-  <ContractDef>
+  <Outsourcing.ContractDef>
     <defName>OS_FieldMedics</defName>
     <label>fleet field medics</label>
     <description>A war fleet wants combat medics for its boarding and rescue teams. There will be wounds to close.</description>
@@ -89,9 +89,9 @@
       <li><kind>Shuttle</kind><days>1</days><silverPerPawn>0</silverPerPawn></li>
       <li><kind>Skip</kind><days>0</days><silverPerPawn>800</silverPerPawn></li>
     </returns>
-  </ContractDef>
+  </Outsourcing.ContractDef>
 
-  <ContractDef>
+  <Outsourcing.ContractDef>
     <defName>OS_Researchers</defName>
     <label>deep lab research</label>
     <description>A private research station wants brilliant minds for its deep labs. The work is fascinating and occasionally incandescent.</description>
@@ -112,9 +112,9 @@
       <li><kind>Shuttle</kind><days>1</days><silverPerPawn>0</silverPerPawn></li>
       <li><kind>Skip</kind><days>0</days><silverPerPawn>800</silverPerPawn></li>
     </returns>
-  </ContractDef>
+  </Outsourcing.ContractDef>
 
-  <ContractDef>
+  <Outsourcing.ContractDef>
     <defName>OS_FleetCrew</defName>
     <label>war fleet crew</label>
     <description>A war fleet is short on crew for a long patrol. High pay, long absence, real chances of never coming back.</description>
@@ -137,9 +137,9 @@
       <li><kind>Shuttle</kind><days>2</days><silverPerPawn>0</silverPerPawn></li>
       <li><kind>Skip</kind><days>0</days><silverPerPawn>1500</silverPerPawn></li>
     </returns>
-  </ContractDef>
+  </Outsourcing.ContractDef>
 
-  <ContractDef>
+  <Outsourcing.ContractDef>
     <defName>OS_CorvetteCaptain</defName>
     <label>corvette command</label>
     <description>A private corvette needs a captain: a real commander who can fight and think. The wage is a small fortune.</description>
@@ -162,6 +162,6 @@
       <li><kind>Shuttle</kind><days>2</days><silverPerPawn>0</silverPerPawn></li>
       <li><kind>Skip</kind><days>0</days><silverPerPawn>1500</silverPerPawn></li>
     </returns>
-  </ContractDef>
+  </Outsourcing.ContractDef>
 
 </Defs>

@@ -3,7 +3,7 @@
 
   <!-- Local contracts: employers are real settlements near the player. Foot + taxi shuttle returns. -->
 
-  <ContractDef>
+  <Outsourcing.ContractDef>
     <defName>OS_Shepherds</defName>
     <label>shepherd work</label>
     <description>A nearby settlement needs shepherds for its flocks. Pays in animal produce.</description>
@@ -21,9 +21,9 @@
       <li><kind>Foot</kind><days>3</days><silverPerPawn>0</silverPerPawn></li>
       <li><kind>Shuttle</kind><days>1</days><silverPerPawn>200</silverPerPawn></li>
     </returns>
-  </ContractDef>
+  </Outsourcing.ContractDef>
 
-  <ContractDef>
+  <Outsourcing.ContractDef>
     <defName>OS_Haulers</defName>
     <label>haulage work</label>
     <description>A local warehouse wants strong backs to move crates. Anyone qualifies, the pay shows it.</description>
@@ -38,9 +38,9 @@
       <li><kind>Foot</kind><days>3</days><silverPerPawn>0</silverPerPawn></li>
       <li><kind>Shuttle</kind><days>1</days><silverPerPawn>200</silverPerPawn></li>
     </returns>
-  </ContractDef>
+  </Outsourcing.ContractDef>
 
-  <ContractDef>
+  <Outsourcing.ContractDef>
     <defName>OS_FarmHands</defName>
     <label>farm work</label>
     <description>A farmstead needs hands for the strawberry harvest. Pay is a share of the crop.</description>
@@ -58,9 +58,9 @@
       <li><kind>Foot</kind><days>3</days><silverPerPawn>0</silverPerPawn></li>
       <li><kind>Shuttle</kind><days>1</days><silverPerPawn>200</silverPerPawn></li>
     </returns>
-  </ContractDef>
+  </Outsourcing.ContractDef>
 
-  <ContractDef>
+  <Outsourcing.ContractDef>
     <defName>OS_Builders</defName>
     <label>construction work</label>
     <description>A growing town needs builders to raise its new walls and homes.</description>
@@ -78,9 +78,9 @@
       <li><kind>Foot</kind><days>3</days><silverPerPawn>0</silverPerPawn></li>
       <li><kind>Shuttle</kind><days>1</days><silverPerPawn>200</silverPerPawn></li>
     </returns>
-  </ContractDef>
+  </Outsourcing.ContractDef>
 
-  <ContractDef>
+  <Outsourcing.ContractDef>
     <defName>OS_Miners</defName>
     <label>mining work</label>
     <description>A mining outfit wants pick hands for its seam. They pay in ore, you pay in sweat.</description>
@@ -98,9 +98,9 @@
       <li><kind>Foot</kind><days>3</days><silverPerPawn>0</silverPerPawn></li>
       <li><kind>Shuttle</kind><days>1</days><silverPerPawn>200</silverPerPawn></li>
     </returns>
-  </ContractDef>
+  </Outsourcing.ContractDef>
 
-  <ContractDef>
+  <Outsourcing.ContractDef>
     <defName>OS_FactoryWorkers</defName>
     <label>factory shifts</label>
     <description>A settlement's workshop floor takes anyone steady for long shifts at the benches.</description>
@@ -118,9 +118,9 @@
       <li><kind>Foot</kind><days>3</days><silverPerPawn>0</silverPerPawn></li>
       <li><kind>Shuttle</kind><days>1</days><silverPerPawn>200</silverPerPawn></li>
     </returns>
-  </ContractDef>
+  </Outsourcing.ContractDef>
 
-  <ContractDef>
+  <Outsourcing.ContractDef>
     <defName>OS_Crafters</defName>
     <label>artisan crafting</label>
     <description>A local craft guild wants skilled hands for fine work.</description>
@@ -138,9 +138,9 @@
       <li><kind>Foot</kind><days>3</days><silverPerPawn>0</silverPerPawn></li>
       <li><kind>Shuttle</kind><days>1</days><silverPerPawn>200</silverPerPawn></li>
     </returns>
-  </ContractDef>
+  </Outsourcing.ContractDef>
 
-  <ContractDef>
+  <Outsourcing.ContractDef>
     <defName>OS_Doctors</defName>
     <label>town doctor</label>
     <description>A settlement needs a real doctor for its clinic. Pays in medicine, and handsomely - for a doctor.</description>
@@ -161,9 +161,9 @@
       <li><kind>Foot</kind><days>3</days><silverPerPawn>0</silverPerPawn></li>
       <li><kind>Shuttle</kind><days>1</days><silverPerPawn>200</silverPerPawn></li>
     </returns>
-  </ContractDef>
+  </Outsourcing.ContractDef>
 
-  <ContractDef>
+  <Outsourcing.ContractDef>
     <defName>OS_Nurses</defName>
     <label>hospital nursing</label>
     <description>A settlement infirmary needs caring hands to tend the beds and calm the patients.</description>
@@ -182,9 +182,9 @@
       <li><kind>Foot</kind><days>3</days><silverPerPawn>0</silverPerPawn></li>
       <li><kind>Shuttle</kind><days>1</days><silverPerPawn>200</silverPerPawn></li>
     </returns>
-  </ContractDef>
+  </Outsourcing.ContractDef>
 
-  <ContractDef>
+  <Outsourcing.ContractDef>
     <defName>OS_Teachers</defName>
     <label>teaching post</label>
     <description>A settlement is founding a school and needs someone who can actually teach.</description>
@@ -203,9 +203,9 @@
       <li><kind>Foot</kind><days>3</days><silverPerPawn>0</silverPerPawn></li>
       <li><kind>Shuttle</kind><days>1</days><silverPerPawn>200</silverPerPawn></li>
     </returns>
-  </ContractDef>
+  </Outsourcing.ContractDef>
 
-  <ContractDef>
+  <Outsourcing.ContractDef>
     <defName>OS_Trainers</defName>
     <label>beast training</label>
     <description>A beast keeper needs trainers for half-tamed stock. The animals bite; the pay knows it.</description>
@@ -225,9 +225,9 @@
       <li><kind>Foot</kind><days>3</days><silverPerPawn>0</silverPerPawn></li>
       <li><kind>Shuttle</kind><days>1</days><silverPerPawn>200</silverPerPawn></li>
     </returns>
-  </ContractDef>
+  </Outsourcing.ContractDef>
 
-  <ContractDef>
+  <Outsourcing.ContractDef>
     <defName>OS_OfficeWorkers</defName>
     <label>office clerks</label>
     <description>A settlement administration is drowning in paperwork and wants quiet, literate help.</description>
@@ -246,9 +246,9 @@
       <li><kind>Foot</kind><days>3</days><silverPerPawn>0</silverPerPawn></li>
       <li><kind>Shuttle</kind><days>1</days><silverPerPawn>200</silverPerPawn></li>
     </returns>
-  </ContractDef>
+  </Outsourcing.ContractDef>
 
-  <ContractDef>
+  <Outsourcing.ContractDef>
     <defName>OS_BountyHunters</defName>
     <label>bounty hunting</label>
     <description>A local magistrate posts bounties and wants hunters to run them down. Very bad odds, very good pay.</description>
@@ -270,9 +270,9 @@
       <li><kind>Foot</kind><days>3</days><silverPerPawn>0</silverPerPawn></li>
       <li><kind>Shuttle</kind><days>1</days><silverPerPawn>200</silverPerPawn></li>
     </returns>
-  </ContractDef>
+  </Outsourcing.ContractDef>
 
-  <ContractDef>
+  <Outsourcing.ContractDef>
     <defName>OS_Companions</defName>
     <label>hospitality work</label>
     <description>A settlement's lodging house wants pleasant company for its guests - talk, cards, and a listening ear.</description>
@@ -290,9 +290,9 @@
       <li><kind>Foot</kind><days>3</days><silverPerPawn>0</silverPerPawn></li>
       <li><kind>Shuttle</kind><days>1</days><silverPerPawn>200</silverPerPawn></li>
     </returns>
-  </ContractDef>
+  </Outsourcing.ContractDef>
 
-  <ContractDef>
+  <Outsourcing.ContractDef>
     <defName>OS_TownGuards</defName>
     <label>town guard duty</label>
     <description>A walled town pays shooters to walk its ramparts and man its gates.</description>
@@ -310,6 +310,6 @@
       <li><kind>Foot</kind><days>3</days><silverPerPawn>0</silverPerPawn></li>
       <li><kind>Shuttle</kind><days>1</days><silverPerPawn>200</silverPerPawn></li>
     </returns>
-  </ContractDef>
+  </Outsourcing.ContractDef>
 
 </Defs>
