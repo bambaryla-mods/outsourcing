@@ -32,4 +32,9 @@
   <OS_DeployedNone>Nobody is working abroad right now.</OS_DeployedNone>
   <OS_DeployedDetail>Paid {0} {1} so far · away {2} · {3}</OS_DeployedDetail>
 
+  <!-- Deliveries -->
+  <OS_DeliveryLabel>Delivery from {0}</OS_DeliveryLabel>
+  <OS_DeliveryText>Pay from {EMPLOYER}: {AMOUNT} {THING}.</OS_DeliveryText>
+  <OS_DeliveryCourier>\n{COURIER_label} carried it in and will hand it over.</OS_DeliveryCourier>
+
 </LanguageData>

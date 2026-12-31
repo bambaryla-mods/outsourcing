@@ -13,6 +13,7 @@ namespace Outsourcing
     {
         private List<ContractOffer> offers = new List<ContractOffer>();
         private List<Deployment> deployments = new List<Deployment>();
+        private List<CourierDelivery> couriers = new List<CourierDelivery>();
         private bool initialFillDone;
         private int nextOfferId = 1;
 
@@ -36,8 +37,10 @@ namespace Outsourcing
             offers.Add(o);
         }
 
+        public void AddCourier(CourierDelivery c) => couriers.Add(c);
+
         /// <summary>Sends the given pawns on the offer (mothballs them) and returns the deployments created.</summary>
-        public List<Deployment> Deploy(ContractOffer offer, List<Pawn> pawns)
+        public List<Deployment> Deploy(ContractOffer offer, List<Pawn> pawns, Map map)
         {
             int now = Find.TickManager.TicksGame;
             var created = new List<Deployment>();
@@ -49,6 +52,7 @@ namespace Outsourcing
                 {
                     pawn = p,
                     offerId = offer.id,
+                    map = map,
                     startTick = now,
                     nextDeliveryTick = now + offer.def.deliveryIntervalDays * Tuning.TicksPerDay,
                     payMult = offer.def.PayMult(p),
@@ -82,21 +86,43 @@ namespace Outsourcing
                 if (o != null) AddOffer(o);
             }
 
-            try { TickDeployments(); }
+            try { TickDeployments(now); }
             catch (Exception e) { Log.Error("[Outsourcing] Contract tick failed: " + e); }
         }
 
-        /// <summary>Per-deployment simulation: bookkeeping now, deliveries/events/returns in later tasks.</summary>
-        private void TickDeployments()
+        /// <summary>Per-deployment simulation: cleanup, pay deliveries, courier handovers.</summary>
+        private void TickDeployments(int now)
         {
             deployments.RemoveAll(d => d.Gone);
-            offers.RemoveAll(o => o.def == null || (o.expireTick <= Find.TickManager.TicksGame && SlotsUsed(o) == 0));
+            offers.RemoveAll(o => o.def == null || (o.expireTick <= now && SlotsUsed(o) == 0));
+
+            // Pay deliveries: one shipment per offer, pooled over its working (not returning) deployments.
+            foreach (var g in deployments.Where(x => !x.returning && x.Offer?.def != null).GroupBy(x => x.offerId).ToList())
+            {
+                List<Deployment> group = g.ToList();
+                if (group.Min(x => x.nextDeliveryTick) <= now)
+                    Deliveries.DeliverDue(group, now);
+            }
+
+            // Couriers hand over their goods half a day after walking in.
+            for (int i = couriers.Count - 1; i >= 0; i--)
+            {
+                if (couriers[i].dueTick > now) continue;
+                try { Deliveries.CourierDump(couriers[i]); }
+                catch (Exception e) { Log.Error("[Outsourcing] Courier handover failed: " + e); }
+                couriers.RemoveAt(i);
+            }
         }
 
         public override void ExposeData()
         {
+            if (Scribe.mode == LoadSaveMode.Saving)
+                foreach (Deployment d in deployments)
+                    if (d.map != null && !Find.Maps.Contains(d.map)) d.map = null;
+
             Scribe_Collections.Look(ref offers, "offers", LookMode.Deep);
             Scribe_Collections.Look(ref deployments, "deployments", LookMode.Deep);
+            Scribe_Collections.Look(ref couriers, "couriers", LookMode.Deep);
             Scribe_Values.Look(ref initialFillDone, "initialFillDone", false);
             Scribe_Values.Look(ref nextOfferId, "nextOfferId", 1);
 
@@ -104,8 +130,10 @@ namespace Outsourcing
             {
                 offers ??= new List<ContractOffer>();
                 deployments ??= new List<Deployment>();
+                couriers ??= new List<CourierDelivery>();
                 offers.RemoveAll(o => o?.def == null);
                 deployments.RemoveAll(d => d == null);
+                couriers.RemoveAll(c => c?.courier == null);
             }
         }
     }

@@ -8,6 +8,7 @@ namespace Outsourcing
     {
         public Pawn pawn;
         public int offerId;
+        public Map map;                     // where its pay delivers and the pawn returns
         public int startTick;
         public int nextDeliveryTick;
         public int noticeUntilTick;          // 0 = none
@@ -30,6 +31,7 @@ namespace Outsourcing
         {
             Scribe_References.Look(ref pawn, "pawn");
             Scribe_Values.Look(ref offerId, "offerId", 0);
+            Scribe_References.Look(ref map, "map");
             Scribe_Values.Look(ref startTick, "startTick", 0);
             Scribe_Values.Look(ref nextDeliveryTick, "nextDeliveryTick", 0);
             Scribe_Values.Look(ref noticeUntilTick, "noticeUntilTick", 0);

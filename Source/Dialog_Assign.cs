@@ -68,7 +68,7 @@ namespace Outsourcing
             Rect confirmRect = new Rect(footer.xMax - 210f, footer.y, 200f, 40f);
             if (Widgets.ButtonText(confirmRect, "OS_ConfirmSend".Translate(selected.Count)))
             {
-                comp.Deploy(offer, selected.ToList());
+                comp.Deploy(offer, selected.ToList(), map);
                 Close();
             }
             if (Widgets.ButtonText(new Rect(confirmRect.x - 210f, footer.y, 200f, 40f), "OS_Cancel".Translate()))
