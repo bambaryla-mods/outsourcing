@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+
+  <!-- Tab -->
+  <OS_NoConsole>No usable comms console. Offers can be viewed, but not taken - build and power a comms console to send colonists abroad.</OS_NoConsole>
+  <OS_OffersHeader>Offers</OS_OffersHeader>
+  <OS_DeployedHeader>Working abroad</OS_DeployedHeader>
+  <OS_DistantEmployer>distant employer</OS_DistantEmployer>
+  <OS_DangerSafe>Safe</OS_DangerSafe>
+  <OS_DangerRisky>Risky</OS_DangerRisky>
+  <OS_DangerDeadly>Deadly</OS_DangerDeadly>
+  <OS_OddsTooltip>Daily odds per worker:\n  Minor injury: {MINOR}\n  Serious injury: {SERIOUS}\n  Death: {DEATH}\n  Stays forever: {CONV}</OS_OddsTooltip>
+  <OS_NoOffers>No open offers right now. New ones appear every few days.</OS_NoOffers>
+  <OS_Slots>{0}/{1} workers</OS_Slots>
+  <OS_Expires>Expires in {0}</OS_Expires>
+  <OS_PayLine>Pays {0} every {1} days per worker</OS_PayLine>
+
+</LanguageData>

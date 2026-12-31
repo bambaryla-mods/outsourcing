@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <HistoryEventDef>
+    <defName>OS_ColonistDiedOnJob</defName>
+    <label>colonist died on an outsourced contract</label>
+  </HistoryEventDef>
+
+  <HistoryEventDef>
+    <defName>OS_ContractBroken</defName>
+    <label>broke an outsourced contract</label>
+  </HistoryEventDef>
+
+</Defs>
