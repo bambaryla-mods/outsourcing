@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- Distant contracts: off-world employers that exist only as flavor. Shuttle (or skip) returns; no walking home from orbit. -->
+
+  <ContractDef>
+    <defName>OS_OrbitalTechs</defName>
+    <label>orbital station technicians</label>
+    <description>An orbital station wants technicians for its life support and machine decks.</description>
+    <distant>true</distant>
+    <minSlots>2</minSlots>
+    <maxSlots>4</maxSlots>
+    <danger>Risky</danger>
+    <payThing>Silver</payThing>
+    <payPerPawnPerDelivery>400</payPerPawnPerDelivery>
+    <deliveryIntervalDays>3</deliveryIntervalDays>
+    <weights>
+      <li><skill>Intellectual</skill><weight>0.5</weight></li>
+      <li><skill>Medicine</skill><weight>0.3</weight></li>
+      <li><skill>Crafting</skill><weight>0.2</weight></li>
+    </weights>
+    <returns>
+      <li><kind>Shuttle</kind><days>1</days><silverPerPawn>0</silverPerPawn></li>
+      <li><kind>Skip</kind><days>0</days><silverPerPawn>800</silverPerPawn></li>
+    </returns>
+  </ContractDef>
+
+  <ContractDef>
+    <defName>OS_SalvageCrew</defName>
+    <label>salvage crew</label>
+    <description>A wreck-hauling outfit wants cutters and riggers to strip derelicts in the debris belt.</description>
+    <distant>true</distant>
+    <minSlots>2</minSlots>
+    <maxSlots>4</maxSlots>
+    <danger>Risky</danger>
+    <payThing>Silver</payThing>
+    <payPerPawnPerDelivery>350</payPerPawnPerDelivery>
+    <deliveryIntervalDays>4</deliveryIntervalDays>
+    <weights>
+      <li><skill>Melee</skill><weight>0.5</weight></li>
+      <li><skill>Crafting</skill><weight>0.5</weight></li>
+    </weights>
+    <returns>
+      <li><kind>Shuttle</kind><days>1</days><silverPerPawn>0</silverPerPawn></li>
+      <li><kind>Skip</kind><days>0</days><silverPerPawn>800</silverPerPawn></li>
+    </returns>
+  </ContractDef>
+
+  <ContractDef>
+    <defName>OS_SpacerArtisans</defName>
+    <label>spacer city artisans</label>
+    <description>A spacer city workshop takes master artisans for its prestige commissions.</description>
+    <distant>true</distant>
+    <minSlots>1</minSlots>
+    <maxSlots>3</maxSlots>
+    <danger>Safe</danger>
+    <payThing>Silver</payThing>
+    <payPerPawnPerDelivery>300</payPerPawnPerDelivery>
+    <deliveryIntervalDays>4</deliveryIntervalDays>
+    <weights>
+      <li><skill>Crafting</skill><weight>0.6</weight></li>
+      <li><skill>Intellectual</skill><weight>0.3</weight></li>
+      <li><skill>Artistic</skill><weight>0.1</weight></li>
+    </weights>
+    <returns>
+      <li><kind>Shuttle</kind><days>1</days><silverPerPawn>0</silverPerPawn></li>
+      <li><kind>Skip</kind><days>0</days><silverPerPawn>800</silverPerPawn></li>
+    </returns>
+  </ContractDef>
+
+  <ContractDef>
+    <defName>OS_FieldMedics</defName>
+    <label>fleet field medics</label>
+    <description>A war fleet wants combat medics for its boarding and rescue teams. There will be wounds to close.</description>
+    <distant>true</distant>
+    <minSlots>2</minSlots>
+    <maxSlots>3</maxSlots>
+    <danger>Risky</danger>
+    <payThing>Silver</payThing>
+    <payPerPawnPerDelivery>300</payPerPawnPerDelivery>
+    <deliveryIntervalDays>3</deliveryIntervalDays>
+    <weights>
+      <li><skill>Medicine</skill><weight>1</weight></li>
+    </weights>
+    <hardReqs>
+      <li><skill>Medicine</skill><minLevel>5</minLevel></li>
+    </hardReqs>
+    <returns>
+      <li><kind>Shuttle</kind><days>1</days><silverPerPawn>0</silverPerPawn></li>
+      <li><kind>Skip</kind><days>0</days><silverPerPawn>800</silverPerPawn></li>
+    </returns>
+  </ContractDef>
+
+  <ContractDef>
+    <defName>OS_Researchers</defName>
+    <label>deep lab research</label>
+    <description>A private research station wants brilliant minds for its deep labs. The work is fascinating and occasionally incandescent.</description>
+    <distant>true</distant>
+    <minSlots>1</minSlots>
+    <maxSlots>3</maxSlots>
+    <danger>Risky</danger>
+    <payThing>Silver</payThing>
+    <payPerPawnPerDelivery>500</payPerPawnPerDelivery>
+    <deliveryIntervalDays>4</deliveryIntervalDays>
+    <weights>
+      <li><skill>Intellectual</skill><weight>1</weight></li>
+    </weights>
+    <hardReqs>
+      <li><skill>Intellectual</skill><minLevel>8</minLevel></li>
+    </hardReqs>
+    <returns>
+      <li><kind>Shuttle</kind><days>1</days><silverPerPawn>0</silverPerPawn></li>
+      <li><kind>Skip</kind><days>0</days><silverPerPawn>800</silverPerPawn></li>
+    </returns>
+  </ContractDef>
+
+  <ContractDef>
+    <defName>OS_FleetCrew</defName>
+    <label>war fleet crew</label>
+    <description>A war fleet is short on crew for a long patrol. High pay, long absence, real chances of never coming back.</description>
+    <distant>true</distant>
+    <minSlots>3</minSlots>
+    <maxSlots>5</maxSlots>
+    <danger>Deadly</danger>
+    <payThing>Silver</payThing>
+    <payPerPawnPerDelivery>900</payPerPawnPerDelivery>
+    <deliveryIntervalDays>3</deliveryIntervalDays>
+    <weights>
+      <li><skill>Shooting</skill><weight>0.6</weight></li>
+      <li><skill>Intellectual</skill><weight>0.4</weight></li>
+    </weights>
+    <hardReqs>
+      <li><skill>Shooting</skill><minLevel>6</minLevel></li>
+      <li><skill>Intellectual</skill><minLevel>6</minLevel></li>
+    </hardReqs>
+    <returns>
+      <li><kind>Shuttle</kind><days>2</days><silverPerPawn>0</silverPerPawn></li>
+      <li><kind>Skip</kind><days>0</days><silverPerPawn>1500</silverPerPawn></li>
+    </returns>
+  </ContractDef>
+
+  <ContractDef>
+    <defName>OS_CorvetteCaptain</defName>
+    <label>corvette command</label>
+    <description>A private corvette needs a captain: a real commander who can fight and think. The wage is a small fortune.</description>
+    <distant>true</distant>
+    <minSlots>1</minSlots>
+    <maxSlots>1</maxSlots>
+    <danger>Deadly</danger>
+    <payThing>Silver</payThing>
+    <payPerPawnPerDelivery>1200</payPerPawnPerDelivery>
+    <deliveryIntervalDays>3</deliveryIntervalDays>
+    <weights>
+      <li><skill>Intellectual</skill><weight>0.6</weight></li>
+      <li><skill>Shooting</skill><weight>0.4</weight></li>
+    </weights>
+    <hardReqs>
+      <li><skill>Intellectual</skill><minLevel>8</minLevel></li>
+      <li><skill>Shooting</skill><minLevel>8</minLevel></li>
+    </hardReqs>
+    <returns>
+      <li><kind>Shuttle</kind><days>2</days><silverPerPawn>0</silverPerPawn></li>
+      <li><kind>Skip</kind><days>0</days><silverPerPawn>1500</silverPerPawn></li>
+    </returns>
+  </ContractDef>
+
+</Defs>

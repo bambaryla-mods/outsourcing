@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Defs>
+
+  <!-- Local contracts: employers are real settlements near the player. Foot + taxi shuttle returns. -->
+
+  <ContractDef>
+    <defName>OS_Shepherds</defName>
+    <label>shepherd work</label>
+    <description>A nearby settlement needs shepherds for its flocks. Pays in animal produce.</description>
+    <distant>false</distant>
+    <minSlots>1</minSlots>
+    <maxSlots>2</maxSlots>
+    <danger>Safe</danger>
+    <payThing>Milk</payThing>
+    <payPerPawnPerDelivery>15</payPerPawnPerDelivery>
+    <deliveryIntervalDays>3</deliveryIntervalDays>
+    <weights>
+      <li><skill>Animals</skill><weight>1</weight></li>
+    </weights>
+    <returns>
+      <li><kind>Foot</kind><days>3</days><silverPerPawn>0</silverPerPawn></li>
+      <li><kind>Shuttle</kind><days>1</days><silverPerPawn>200</silverPerPawn></li>
+    </returns>
+  </ContractDef>
+
+  <ContractDef>
+    <defName>OS_Haulers</defName>
+    <label>haulage work</label>
+    <description>A local warehouse wants strong backs to move crates. Anyone qualifies, the pay shows it.</description>
+    <distant>false</distant>
+    <minSlots>3</minSlots>
+    <maxSlots>5</maxSlots>
+    <danger>Safe</danger>
+    <payThing>Silver</payThing>
+    <payPerPawnPerDelivery>45</payPerPawnPerDelivery>
+    <deliveryIntervalDays>3</deliveryIntervalDays>
+    <returns>
+      <li><kind>Foot</kind><days>3</days><silverPerPawn>0</silverPerPawn></li>
+      <li><kind>Shuttle</kind><days>1</days><silverPerPawn>200</silverPerPawn></li>
+    </returns>
+  </ContractDef>
+
+  <ContractDef>
+    <defName>OS_FarmHands</defName>
+    <label>farm work</label>
+    <description>A farmstead needs hands for the strawberry harvest. Pay is a share of the crop.</description>
+    <distant>false</distant>
+    <minSlots>3</minSlots>
+    <maxSlots>5</maxSlots>
+    <danger>Safe</danger>
+    <payThing>RawStrawberries</payThing>
+    <payPerPawnPerDelivery>50</payPerPawnPerDelivery>
+    <deliveryIntervalDays>3</deliveryIntervalDays>
+    <weights>
+      <li><skill>Plants</skill><weight>1</weight></li>
+    </weights>
+    <returns>
+      <li><kind>Foot</kind><days>3</days><silverPerPawn>0</silverPerPawn></li>
+      <li><kind>Shuttle</kind><days>1</days><silverPerPawn>200</silverPerPawn></li>
+    </returns>
+  </ContractDef>
+
+  <ContractDef>
+    <defName>OS_Builders</defName>
+    <label>construction work</label>
+    <description>A growing town needs builders to raise its new walls and homes.</description>
+    <distant>false</distant>
+    <minSlots>1</minSlots>
+    <maxSlots>3</maxSlots>
+    <danger>Safe</danger>
+    <payThing>Silver</payThing>
+    <payPerPawnPerDelivery>80</payPerPawnPerDelivery>
+    <deliveryIntervalDays>4</deliveryIntervalDays>
+    <weights>
+      <li><skill>Construction</skill><weight>1</weight></li>
+    </weights>
+    <returns>
+      <li><kind>Foot</kind><days>3</days><silverPerPawn>0</silverPerPawn></li>
+      <li><kind>Shuttle</kind><days>1</days><silverPerPawn>200</silverPerPawn></li>
+    </returns>
+  </ContractDef>
+
+  <ContractDef>
+    <defName>OS_Miners</defName>
+    <label>mining work</label>
+    <description>A mining outfit wants pick hands for its seam. They pay in ore, you pay in sweat.</description>
+    <distant>false</distant>
+    <minSlots>2</minSlots>
+    <maxSlots>4</maxSlots>
+    <danger>Safe</danger>
+    <payThing>Steel</payThing>
+    <payPerPawnPerDelivery>40</payPerPawnPerDelivery>
+    <deliveryIntervalDays>3</deliveryIntervalDays>
+    <weights>
+      <li><skill>Mining</skill><weight>1</weight></li>
+    </weights>
+    <returns>
+      <li><kind>Foot</kind><days>3</days><silverPerPawn>0</silverPerPawn></li>
+      <li><kind>Shuttle</kind><days>1</days><silverPerPawn>200</silverPerPawn></li>
+    </returns>
+  </ContractDef>
+
+  <ContractDef>
+    <defName>OS_FactoryWorkers</defName>
+    <label>factory shifts</label>
+    <description>A settlement's workshop floor takes anyone steady for long shifts at the benches.</description>
+    <distant>false</distant>
+    <minSlots>3</minSlots>
+    <maxSlots>6</maxSlots>
+    <danger>Safe</danger>
+    <payThing>Silver</payThing>
+    <payPerPawnPerDelivery>55</payPerPawnPerDelivery>
+    <deliveryIntervalDays>3</deliveryIntervalDays>
+    <weights>
+      <li><skill>Crafting</skill><weight>0.5</weight></li>
+    </weights>
+    <returns>
+      <li><kind>Foot</kind><days>3</days><silverPerPawn>0</silverPerPawn></li>
+      <li><kind>Shuttle</kind><days>1</days><silverPerPawn>200</silverPerPawn></li>
+    </returns>
+  </ContractDef>
+
+  <ContractDef>
+    <defName>OS_Crafters</defName>
+    <label>artisan crafting</label>
+    <description>A local craft guild wants skilled hands for fine work.</description>
+    <distant>false</distant>
+    <minSlots>1</minSlots>
+    <maxSlots>3</maxSlots>
+    <danger>Safe</danger>
+    <payThing>Silver</payThing>
+    <payPerPawnPerDelivery>90</payPerPawnPerDelivery>
+    <deliveryIntervalDays>4</deliveryIntervalDays>
+    <weights>
+      <li><skill>Crafting</skill><weight>1</weight></li>
+    </weights>
+    <returns>
+      <li><kind>Foot</kind><days>3</days><silverPerPawn>0</silverPerPawn></li>
+      <li><kind>Shuttle</kind><days>1</days><silverPerPawn>200</silverPerPawn></li>
+    </returns>
+  </ContractDef>
+
+  <ContractDef>
+    <defName>OS_Doctors</defName>
+    <label>town doctor</label>
+    <description>A settlement needs a real doctor for its clinic. Pays in medicine, and handsomely - for a doctor.</description>
+    <distant>false</distant>
+    <minSlots>1</minSlots>
+    <maxSlots>1</maxSlots>
+    <danger>Safe</danger>
+    <payThing>MedicineIndustrial</payThing>
+    <payPerPawnPerDelivery>8</payPerPawnPerDelivery>
+    <deliveryIntervalDays>4</deliveryIntervalDays>
+    <weights>
+      <li><skill>Medicine</skill><weight>1</weight></li>
+    </weights>
+    <hardReqs>
+      <li><skill>Medicine</skill><minLevel>8</minLevel></li>
+    </hardReqs>
+    <returns>
+      <li><kind>Foot</kind><days>3</days><silverPerPawn>0</silverPerPawn></li>
+      <li><kind>Shuttle</kind><days>1</days><silverPerPawn>200</silverPerPawn></li>
+    </returns>
+  </ContractDef>
+
+  <ContractDef>
+    <defName>OS_Nurses</defName>
+    <label>hospital nursing</label>
+    <description>A settlement infirmary needs caring hands to tend the beds and calm the patients.</description>
+    <distant>false</distant>
+    <minSlots>2</minSlots>
+    <maxSlots>4</maxSlots>
+    <danger>Safe</danger>
+    <payThing>Silver</payThing>
+    <payPerPawnPerDelivery>60</payPerPawnPerDelivery>
+    <deliveryIntervalDays>3</deliveryIntervalDays>
+    <weights>
+      <li><skill>Medicine</skill><weight>0.6</weight></li>
+      <li><skill>Social</skill><weight>0.4</weight></li>
+    </weights>
+    <returns>
+      <li><kind>Foot</kind><days>3</days><silverPerPawn>0</silverPerPawn></li>
+      <li><kind>Shuttle</kind><days>1</days><silverPerPawn>200</silverPerPawn></li>
+    </returns>
+  </ContractDef>
+
+  <ContractDef>
+    <defName>OS_Teachers</defName>
+    <label>teaching post</label>
+    <description>A settlement is founding a school and needs someone who can actually teach.</description>
+    <distant>false</distant>
+    <minSlots>1</minSlots>
+    <maxSlots>2</maxSlots>
+    <danger>Safe</danger>
+    <payThing>Silver</payThing>
+    <payPerPawnPerDelivery>70</payPerPawnPerDelivery>
+    <deliveryIntervalDays>3</deliveryIntervalDays>
+    <weights>
+      <li><skill>Social</skill><weight>0.6</weight></li>
+      <li><skill>Intellectual</skill><weight>0.4</weight></li>
+    </weights>
+    <returns>
+      <li><kind>Foot</kind><days>3</days><silverPerPawn>0</silverPerPawn></li>
+      <li><kind>Shuttle</kind><days>1</days><silverPerPawn>200</silverPerPawn></li>
+    </returns>
+  </ContractDef>
+
+  <ContractDef>
+    <defName>OS_Trainers</defName>
+    <label>beast training</label>
+    <description>A beast keeper needs trainers for half-tamed stock. The animals bite; the pay knows it.</description>
+    <distant>false</distant>
+    <minSlots>1</minSlots>
+    <maxSlots>2</maxSlots>
+    <danger>Risky</danger>
+    <payThing>Silver</payThing>
+    <payPerPawnPerDelivery>110</payPerPawnPerDelivery>
+    <deliveryIntervalDays>3</deliveryIntervalDays>
+    <weights>
+      <li><skill>Animals</skill><weight>0.5</weight></li>
+      <li><skill>Melee</skill><weight>0.3</weight></li>
+      <li><skill>Social</skill><weight>0.2</weight></li>
+    </weights>
+    <returns>
+      <li><kind>Foot</kind><days>3</days><silverPerPawn>0</silverPerPawn></li>
+      <li><kind>Shuttle</kind><days>1</days><silverPerPawn>200</silverPerPawn></li>
+    </returns>
+  </ContractDef>
+
+  <ContractDef>
+    <defName>OS_OfficeWorkers</defName>
+    <label>office clerks</label>
+    <description>A settlement administration is drowning in paperwork and wants quiet, literate help.</description>
+    <distant>false</distant>
+    <minSlots>2</minSlots>
+    <maxSlots>5</maxSlots>
+    <danger>Safe</danger>
+    <payThing>Silver</payThing>
+    <payPerPawnPerDelivery>50</payPerPawnPerDelivery>
+    <deliveryIntervalDays>3</deliveryIntervalDays>
+    <weights>
+      <li><skill>Intellectual</skill><weight>0.4</weight></li>
+      <li><skill>Social</skill><weight>0.6</weight></li>
+    </weights>
+    <returns>
+      <li><kind>Foot</kind><days>3</days><silverPerPawn>0</silverPerPawn></li>
+      <li><kind>Shuttle</kind><days>1</days><silverPerPawn>200</silverPerPawn></li>
+    </returns>
+  </ContractDef>
+
+  <ContractDef>
+    <defName>OS_BountyHunters</defName>
+    <label>bounty hunting</label>
+    <description>A local magistrate posts bounties and wants hunters to run them down. Very bad odds, very good pay.</description>
+    <distant>false</distant>
+    <minSlots>1</minSlots>
+    <maxSlots>2</maxSlots>
+    <danger>Deadly</danger>
+    <payThing>Silver</payThing>
+    <payPerPawnPerDelivery>250</payPerPawnPerDelivery>
+    <deliveryIntervalDays>3</deliveryIntervalDays>
+    <weights>
+      <li><skill>Shooting</skill><weight>0.6</weight></li>
+      <li><skill>Melee</skill><weight>0.4</weight></li>
+    </weights>
+    <hardReqs>
+      <li><skill>Shooting</skill><minLevel>6</minLevel></li>
+    </hardReqs>
+    <returns>
+      <li><kind>Foot</kind><days>3</days><silverPerPawn>0</silverPerPawn></li>
+      <li><kind>Shuttle</kind><days>1</days><silverPerPawn>200</silverPerPawn></li>
+    </returns>
+  </ContractDef>
+
+  <ContractDef>
+    <defName>OS_Companions</defName>
+    <label>hospitality work</label>
+    <description>A settlement's lodging house wants pleasant company for its guests - talk, cards, and a listening ear.</description>
+    <distant>false</distant>
+    <minSlots>1</minSlots>
+    <maxSlots>2</maxSlots>
+    <danger>Safe</danger>
+    <payThing>Silver</payThing>
+    <payPerPawnPerDelivery>150</payPerPawnPerDelivery>
+    <deliveryIntervalDays>3</deliveryIntervalDays>
+    <weights>
+      <li><skill>Social</skill><weight>1</weight></li>
+    </weights>
+    <returns>
+      <li><kind>Foot</kind><days>3</days><silverPerPawn>0</silverPerPawn></li>
+      <li><kind>Shuttle</kind><days>1</days><silverPerPawn>200</silverPerPawn></li>
+    </returns>
+  </ContractDef>
+
+  <ContractDef>
+    <defName>OS_TownGuards</defName>
+    <label>town guard duty</label>
+    <description>A walled town pays shooters to walk its ramparts and man its gates.</description>
+    <distant>false</distant>
+    <minSlots>2</minSlots>
+    <maxSlots>3</maxSlots>
+    <danger>Risky</danger>
+    <payThing>Silver</payThing>
+    <payPerPawnPerDelivery>120</payPerPawnPerDelivery>
+    <deliveryIntervalDays>3</deliveryIntervalDays>
+    <weights>
+      <li><skill>Shooting</skill><weight>1</weight></li>
+    </weights>
+    <returns>
+      <li><kind>Foot</kind><days>3</days><silverPerPawn>0</silverPerPawn></li>
+      <li><kind>Shuttle</kind><days>1</days><silverPerPawn>200</silverPerPawn></li>
+    </returns>
+  </ContractDef>
+
+</Defs>
