@@ -79,7 +79,7 @@ namespace Outsourcing
 
             // Confirm
             var confirmRect = new Rect(inRect.xMax - 210f, inRect.yMax - 44f, 200f, 40f);
-            bool canConfirm = !payFee || beacon >= fee;
+            bool canConfirm = methods.Count > 0 && (!payFee || beacon >= fee);
             if (Widgets.ButtonText(confirmRect, "OS_RecallConfirm".Translate(), active: canConfirm))
             {
                 Recall.Break(deployment, payFee, methods[chosenIndex], map);

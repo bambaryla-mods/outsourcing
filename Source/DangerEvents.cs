@@ -26,7 +26,11 @@ namespace Outsourcing
             if (Rand.Chance(Tuning.ConversionPerDay[tier])) { Convert(d); return; }
             if (Rand.Chance(Tuning.DeathPerDay[tier])) { Death(d); return; }
             if (Rand.Chance(Tuning.SeriousInjuryPerDay[tier])) { SeriousInjury(d); return; }
-            if (Rand.Chance(Tuning.MinorInjuryPerDay[tier])) Hurt(d.pawn, Rand.Range(3, 8));
+            if (Rand.Chance(Tuning.MinorInjuryPerDay[tier]))
+            {
+                Hurt(d.pawn, Rand.Range(3, 8));
+                if (d.pawn.Dead) Death(d); // a "minor" roll finished off an already-broken worker
+            }
         }
 
         /// <summary>Minor wear and tear: silent scars that ride home. No letter, no contract change.</summary>
