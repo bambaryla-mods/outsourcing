@@ -38,12 +38,18 @@ namespace Outsourcing
         public int minSlots = 1;
         public int maxSlots = 1;
         public DangerTier danger = DangerTier.Safe;
-        public ThingDef payThing = ThingDefOf.Silver;
+        public ThingDef payThing;
         public int payPerPawnPerDelivery = 50;
         public int deliveryIntervalDays = 3;
         public List<WeightedSkill> weights;
         public List<HardSkillReq> hardReqs;
         public List<ReturnOption> returns;
+
+        /// <summary>DefOfs are not initialized while defs are constructed, so the Silver default resolves here instead.</summary>
+        public override void ResolveReferences()
+        {
+            payThing ??= ThingDefOf.Silver;
+        }
 
         public static IEnumerable<ContractDef> LocalDefs => DefDatabase<ContractDef>.AllDefs.Where(d => !d.distant);
         public static IEnumerable<ContractDef> DistantDefs => DefDatabase<ContractDef>.AllDefs.Where(d => d.distant);
