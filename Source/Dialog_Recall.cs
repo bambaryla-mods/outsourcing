@@ -36,7 +36,8 @@ namespace Outsourcing
             Widgets.Label(inRect.TopPartPixels(32f), "OS_RecallTitle".Translate(deployment.pawn.Named("PAWN"), d.label.Named("JOB")));
             Text.Font = GameFont.Small;
 
-            var content = inRect.TopPartPixels(inRect.height - 56f).BottomPartPixels(inRect.height - 56f - 10f);
+            // Title (y 0..32), content (y 36..H-60), footer buttons (bottom 44).
+            var content = new Rect(inRect.x, inRect.y + 36f, inRect.width, inRect.height - 36f - 60f);
 
             // Penalty
             Widgets.Label(content.TopPartPixels(24f), "OS_PenaltyHeader".Translate());

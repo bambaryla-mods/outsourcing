@@ -38,12 +38,13 @@ namespace Outsourcing
             Widgets.Label(inRect.TopPartPixels(32f), "OS_AssignTitle".Translate(d.label, employer));
             Text.Font = GameFont.Small;
 
-            Rect headRect = inRect.TopPartPixels(64f).BottomPartPixels(42f);
+            // Title (y 0..32), header (y 34..76), list (y 80..H-64), footer buttons (bottom 44).
+            Rect headRect = new Rect(inRect.x, inRect.y + 34f, inRect.width, 42f);
             GUI.color = Color.grey;
             Widgets.Label(headRect, "OS_AssignHeader".Translate(slotsLeft, MainTabWindow_Outsourcing.DangerLabel(d), d.deliveryIntervalDays));
             GUI.color = Color.white;
 
-            Rect listRect = inRect.TopPartPixels(inRect.height - 84f).BottomPartPixels(inRect.height - 84f - 20f);
+            Rect listRect = new Rect(inRect.x, inRect.y + 80f, inRect.width, inRect.height - 80f - 64f);
             List<Pawn> colonists = map.mapPawns.FreeColonists.Where(Mothball.CanSend).ToList();
             float viewHeight = Mathf.Max(colonists.Count * RowHeight, listRect.height);
             var viewRect = new Rect(0f, 0f, listRect.width - 16f, viewHeight);
