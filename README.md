@@ -2,7 +2,7 @@
 
 A RimWorld 1.7 mod. Send your colonists to work for others on indefinite contracts.
 
-Player guide: https://bambaryla-mods.github.io/rimworldOutsourcing/
+Player guide: https://bambaryla-mods.github.io/outsourcing/
 
 ## What it does
 
