@@ -4,11 +4,18 @@ using Verse;
 
 namespace Outsourcing
 {
-    /// <summary>The Outsourcing main tab: open offers on the left, colonists working abroad on the right.</summary>
+    /// <summary>The Outsourcing main tab: an orbital scene with the offers and workers over it.</summary>
     public class MainTabWindow_Outsourcing : MainTabWindow
     {
         private const float RowHeight = 46f;
-        private const float ColumnGap = 16f;
+        private const float PanelX = 18f;
+        private const float PanelWidth = 560f;
+        private const float OffersHeight = 330f;
+
+        private static readonly Texture2D Background = ContentFinder<Texture2D>.Get("Outsourcing/TabBackground", reportFailure: false);
+        private static readonly Color PanelFill = new Color(0.04f, 0.055f, 0.086f, 0.85f);
+        private static readonly Color PanelEdge = new Color(0.35f, 0.42f, 0.51f, 0.9f);
+        private static readonly Color PointerColor = new Color(0.55f, 0.67f, 0.78f, 0.8f);
 
         private Vector2 offersScroll;
         private Vector2 deployedScroll;
@@ -20,21 +27,67 @@ namespace Outsourcing
             GameComponent_Outsourcing comp = GameComponent_Outsourcing.Instance;
             bool hasConsole = OutsourcingUtility.HasUsableConsole(Find.CurrentMap);
 
-            Rect top = inRect.TopPartPixels(hasConsole ? 34f : 66f);
-            if (!hasConsole)
+            // The orbital scene: planet lower right, the fleet nearby. Plain dark if the texture is gone.
+            if (Background != null) GUI.DrawTexture(inRect, Background);
+            else
             {
-                GUI.color = ColorLibrary.RedReadable;
-                Widgets.Label(top, "OS_NoConsole".Translate());
+                GUI.color = new Color(0.03f, 0.04f, 0.10f);
+                GUI.DrawTexture(inRect, BaseContent.WhiteTex);
                 GUI.color = Color.white;
             }
 
-            Rect body = inRect.BottomPartPixels(inRect.height - (hasConsole ? 34f : 66f));
-            float columnWidth = (body.width - ColumnGap) / 2f;
-            var offersRect = new Rect(body.x, body.y, columnWidth, body.height);
-            var deployedRect = new Rect(body.x + columnWidth + ColumnGap, body.y, columnWidth, body.height);
+            float topHeight = hasConsole ? 40f : 70f;
+            if (!hasConsole)
+            {
+                GUI.color = ColorLibrary.RedReadable;
+                Widgets.Label(new Rect(inRect.x, inRect.y, inRect.width, 60f), "OS_NoConsole".Translate());
+                GUI.color = Color.white;
+            }
 
-            DrawOffers(offersRect, comp, hasConsole);
-            DrawDeployed(deployedRect, comp);
+            var offersRect = new Rect(inRect.x + PanelX, inRect.y + topHeight, PanelWidth, OffersHeight);
+            float deployedTop = offersRect.yMax + 24f;
+            var deployedRect = new Rect(inRect.x + PanelX, deployedTop, PanelWidth,
+                Mathf.Max(120f, inRect.yMax - deployedTop - 18f));
+
+            Panel(offersRect);
+            Panel(deployedRect);
+
+            // The fleet's ships point at the offers; the planet at the workers below.
+            var shipAnchor = new Vector2(inRect.x + inRect.width * 0.69f, inRect.y + inRect.height * 0.24f);
+            var planetAnchor = new Vector2(inRect.x + inRect.width * 0.60f, inRect.y + inRect.height * 0.72f);
+            Vector2 offersEdge = new Vector2(offersRect.xMax, offersRect.y + offersRect.height * 0.5f);
+            Vector2 workersEdge = new Vector2(deployedRect.xMax, deployedRect.y + deployedRect.height * 0.5f);
+            DrawDashed(shipAnchor, offersEdge);
+            DrawDashed(planetAnchor, workersEdge);
+            GUI.color = Color.grey;
+            Widgets.Label(new Rect(shipAnchor.x - 90f, shipAnchor.y - 26f, 180f, 22f), "OS_PtrOffers".Translate());
+            Widgets.Label(new Rect(planetAnchor.x - 90f, planetAnchor.y + 6f, 180f, 22f), "OS_PtrLocals".Translate());
+            GUI.color = Color.white;
+
+            DrawOffers(offersRect.ContractedBy(6f), comp, hasConsole);
+            DrawDeployed(deployedRect.ContractedBy(6f), comp);
+        }
+
+        /// <summary>Semi-transparent panel the scene shows through.</summary>
+        private static void Panel(Rect r)
+        {
+            Color prev = GUI.color;
+            GUI.color = PanelFill;
+            GUI.DrawTexture(r, BaseContent.WhiteTex);
+            GUI.color = PanelEdge;
+            Widgets.DrawBox(r);
+            GUI.color = prev;
+        }
+
+        /// <summary>Dashed pointer line (1.7 has no dashed-line API; alternate short segments).</summary>
+        private static void DrawDashed(Vector2 a, Vector2 b, int segments = 16)
+        {
+            for (int i = 0; i < segments; i += 2)
+            {
+                Vector2 p0 = Vector2.Lerp(a, b, i / (float)segments);
+                Vector2 p1 = Vector2.Lerp(a, b, (i + 1.3f) / segments);
+                Widgets.DrawLine(p0, p1, PointerColor, 2f);
+            }
         }
 
         private void DrawOffers(Rect rect, GameComponent_Outsourcing comp, bool hasConsole)

@@ -73,4 +73,8 @@
   <OS_ReturnedLabel>{PAWN_label} is home</OS_ReturnedLabel>
   <OS_ReturnedText>{PAWN_label} has returned from working abroad, arriving {METHOD}. Everything they carry came with them.</OS_ReturnedText>
 
+  <!-- Tab scene pointers -->
+  <OS_PtrOffers>offers from the ships</OS_PtrOffers>
+  <OS_PtrLocals>locals from the planet</OS_PtrLocals>
+
 </LanguageData>
