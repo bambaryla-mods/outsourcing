@@ -118,6 +118,10 @@ namespace Outsourcing
                 catch (Exception e) { Log.Error("[Outsourcing] Danger roll failed: " + e); }
             }
 
+            // Notices that ran out start the trip; due returns arrive home.
+            try { Recall.TickReturns(now); }
+            catch (Exception e) { Log.Error("[Outsourcing] Return tick failed: " + e); }
+
             // Pay deliveries: one shipment per offer, pooled over its working (not returning) deployments.
             foreach (var g in deployments.Where(x => !x.returning && x.Offer?.def != null).GroupBy(x => x.offerId).ToList())
             {

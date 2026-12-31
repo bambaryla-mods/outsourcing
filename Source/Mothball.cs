@@ -30,14 +30,22 @@ namespace Outsourcing
             if (!p.IsWorldPawn()) Find.WorldPawns.PassToWorld(p);
         }
 
-        /// <summary>Brings a mothballed pawn back onto the map (near the trade drop spot).</summary>
+        /// <summary>Brings a mothballed pawn home: on foot they walk in from the edge, by shuttle or skip they arrive in a pod.</summary>
         public static void Receive(Deployment d, Map map)
         {
             Pawn p = d?.pawn;
             if (p == null || p.Destroyed || map == null) return;
             if (p.IsWorldPawn()) Find.WorldPawns.RemovePawn(p);
-            IntVec3 spot = DropCellFinder.TradeDropSpot(map);
-            GenSpawn.Spawn(p, CellFinder.RandomClosewalkCellNear(spot, map, 4), map);
+            if (d.pendingReturn == ReturnKind.Foot)
+            {
+                RCellFinder.TryFindRandomPawnEntryCell(out IntVec3 edge, map, CellFinder.EdgeRoadChance_Friendly);
+                GenSpawn.Spawn(p, CellFinder.RandomClosewalkCellNear(edge, map, 4), map);
+            }
+            else
+            {
+                IntVec3 spot = DropCellFinder.TradeDropSpot(map);
+                DropPodUtility.DropThingsNear(spot, map, new System.Collections.Generic.List<Thing> { p }, forbid: false);
+            }
         }
 
         /// <summary>The pawn is gone for good: death, conversion, discarded.</summary>

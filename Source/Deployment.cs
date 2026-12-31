@@ -12,6 +12,7 @@ namespace Outsourcing
         public int startTick;
         public int nextDeliveryTick;
         public int noticeUntilTick;          // 0 = none
+        public ReturnKind noticeReturn;     // method chosen for the trip that starts when the notice ends
         public ReturnKind pendingReturn;     // only meaningful while returning
         public bool returning;
         public int returnArriveTick;
@@ -35,6 +36,7 @@ namespace Outsourcing
             Scribe_Values.Look(ref startTick, "startTick", 0);
             Scribe_Values.Look(ref nextDeliveryTick, "nextDeliveryTick", 0);
             Scribe_Values.Look(ref noticeUntilTick, "noticeUntilTick", 0);
+            Scribe_Values.Look(ref noticeReturn, "noticeReturn", ReturnKind.Foot);
             Scribe_Values.Look(ref pendingReturn, "pendingReturn", ReturnKind.Foot);
             Scribe_Values.Look(ref returning, "returning", false);
             Scribe_Values.Look(ref returnArriveTick, "returnArriveTick", 0);

@@ -122,12 +122,31 @@ namespace Outsourcing
             {
                 if (d.Def == null || d.pawn == null) continue;
                 string employer = d.Offer.employer != null ? d.Offer.employer.Name : "OS_DistantEmployer".Translate();
-                Widgets.Label(new Rect(row.x, row.y, row.width, 20f), d.pawn.LabelShortCap + " — " + d.Def.label + " (" + employer + ")");
+                Rect textRow = row.LeftPartPixels(row.width - 130f);
+                Widgets.Label(new Rect(textRow.x, row.y, textRow.width, 20f), d.pawn.LabelShortCap + " — " + d.Def.label + " (" + employer + ")");
                 GUI.color = Color.grey;
-                Widgets.Label(new Rect(row.x, row.y + 22f, row.width, 20f),
+                Widgets.Label(new Rect(textRow.x, row.y + 22f, textRow.width, 20f),
                     "OS_DeployedDetail".Translate(d.payDelivered, d.Def.payThing.LabelCap, (now - d.startTick).ToStringTicksToPeriod(), DangerLabel(d.Def)));
                 GUI.color = Color.white;
-                TooltipHandler.TipRegion(row, new TipSignal(OddsTooltip(d.Def), d.pawn.thingIDNumber));
+                TooltipHandler.TipRegion(textRow, new TipSignal(OddsTooltip(d.Def), d.pawn.thingIDNumber));
+
+                var actionRect = new Rect(row.xMax - 120f, row.y + 8f, 120f, 30f);
+                if (d.returning)
+                {
+                    GUI.color = Color.grey;
+                    Widgets.Label(actionRect, "OS_Returning".Translate((d.returnArriveTick - now).ToStringTicksToPeriod()));
+                    GUI.color = Color.white;
+                }
+                else if (d.OnNotice)
+                {
+                    GUI.color = Color.grey;
+                    Widgets.Label(actionRect, "OS_OnNotice".Translate((d.noticeUntilTick - now).ToStringTicksToPeriod()));
+                    GUI.color = Color.white;
+                }
+                else if (Widgets.ButtonText(actionRect, "OS_Recall".Translate()))
+                {
+                    Find.WindowStack.Add(new Dialog_Recall(d));
+                }
                 row.y += RowHeight;
             }
             Widgets.EndScrollView();

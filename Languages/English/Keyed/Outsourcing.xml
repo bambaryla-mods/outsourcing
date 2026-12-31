@@ -49,5 +49,26 @@
   <OS_EmployerHostileText>{EMPLOYER} has turned hostile. All workers on its contracts are being sent home on its regular transports:\n{PAWNS}</OS_EmployerHostileText>
   <OS_EmployerDefeatedLabel>Contracts ended: employer destroyed</OS_EmployerDefeatedLabel>
   <OS_EmployerDefeatedText>{EMPLOYER} is no more. There is nobody left to work for; all of its workers are being sent home:\n{PAWNS}</OS_EmployerDefeatedText>
+  <!-- Recall -->
+  <OS_Recall>Recall</OS_Recall>
+  <OS_RecallTitle>Recall {PAWN_label} from the {JOB} job</OS_RecallTitle>
+  <OS_PenaltyHeader>Breaking the contract</OS_PenaltyHeader>
+  <OS_NoticeOption>Serve a notice period ({0} days, free; pay continues, the trip starts when it ends)</OS_NoticeOption>
+  <OS_FeeOption>Pay the break fee now: {FEE} silver (the return starts immediately)</OS_FeeOption>
+  <OS_CannotAfford>Not enough silver in trade beacon range (short by {SHORT}).</OS_CannotAfford>
+  <OS_MethodHeader>How they travel home</OS_MethodHeader>
+  <OS_Days>{0} day(s)</OS_Days>
+  <OS_Cost>{COST} silver</OS_Cost>
+  <OS_Free>free</OS_Free>
+  <OS_RecallConfirm>Break the contract</OS_RecallConfirm>
+  <OS_ReturnKindFoot>on foot</OS_ReturnKindFoot>
+  <OS_ReturnKindShuttle>by shuttle</OS_ReturnKindShuttle>
+  <OS_ReturnKindSkip>by skip gate</OS_ReturnKindSkip>
+  <OS_OnNotice>On notice, {0} left</OS_OnNotice>
+  <OS_Returning>Coming home in {0}</OS_Returning>
+  <OS_ReturnStartedLabel>{PAWN_label} heading home</OS_ReturnStartedLabel>
+  <OS_ReturnStartedText>{PAWN_label} has served the notice and is heading home {METHOD}.</OS_ReturnStartedText>
+  <OS_ReturnedLabel>{PAWN_label} is home</OS_ReturnedLabel>
+  <OS_ReturnedText>{PAWN_label} has returned from working abroad, arriving {METHOD}. Everything they carry came with them.</OS_ReturnedText>
 
 </LanguageData>
