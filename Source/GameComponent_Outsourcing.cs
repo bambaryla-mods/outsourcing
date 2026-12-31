@@ -42,6 +42,20 @@ namespace Outsourcing
 
         public void RemoveDeployment(Deployment d) => deployments.Remove(d);
 
+        /// <summary>Debug: drops untaken offers and refills the board.</summary>
+        public void DebugRerollOffers()
+        {
+            offers.RemoveAll(o => SlotsUsed(o) == 0);
+            initialFillDone = true;
+            int now = Find.TickManager.TicksGame;
+            while (OpenOffers.Count < Tuning.MinOffers)
+            {
+                ContractOffer o = OfferGenerator.MakeOffer(now, offers);
+                if (o == null) break;
+                AddOffer(o);
+            }
+        }
+
         /// <summary>Sends the given pawns on the offer (mothballs them) and returns the deployments created.</summary>
         public List<Deployment> Deploy(ContractOffer offer, List<Pawn> pawns, Map map)
         {

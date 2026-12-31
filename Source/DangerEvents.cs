@@ -94,6 +94,18 @@ namespace Outsourcing
             GameComponent_Outsourcing.Instance.RemoveDeployment(d);
         }
 
+        /// <summary>Debug: forces a specific outcome on a deployment, bypassing the once-per-day gate.</summary>
+        public static void DebugForce(string which, Deployment d)
+        {
+            switch (which)
+            {
+                case "minor": Hurt(d.pawn, Rand.Range(3, 8)); break;
+                case "serious": SeriousInjury(d); break;
+                case "death": Death(d); break;
+                case "conversion": Convert(d); break;
+            }
+        }
+
         /// <summary>The employer turned hostile or was defeated: its contracts end, workers come home free on the baseline return.</summary>
         public static void EmployerGone(List<Deployment> group)
         {
