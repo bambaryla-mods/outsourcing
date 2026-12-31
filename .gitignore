@@ -41,3 +41,6 @@ desktop.ini
 .DS_Store
 *.zip
 *.7z
+
+# scratch screenshots in the mod root
+/*.png
