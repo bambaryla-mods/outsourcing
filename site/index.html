@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outsourcing</title>
+<meta name="description" content="A RimWorld 1.7 mod: send your colonists on indefinite work contracts through the comms console - local settlements or distant off-world employers - for regular pay deliveries.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top">Outsourcing</a>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#board">The board</a>
+      <a href="#contracts">Contracts</a>
+      <a href="#pay">Pay</a>
+      <a href="#danger">Danger</a>
+      <a href="#recall">Recall</a>
+      <a href="#xml">Extending</a>
+      <a href="#compat">Compatibility</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">RimWorld 1.7 mod</p>
+      <h1>Outsourcing</h1>
+      <p class="lede">Send your colonists to work for others on indefinite contracts. Pick a job from the board, send the colonists whose skills fit, and collect the pay deliveries - until they come home, or don't.</p>
+      <p class="buttons">
+        <a class="btn primary" href="https://github.com/bambaryla-mods/rimworldOutsourcing">Source on GitHub</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+
+<main class="wrap">
+
+<section id="board">
+  <h2>The board</h2>
+  <ol class="steps">
+    <li>Select any comms console (vanilla or modded) and click <em>Outsourcing</em>. The console needs power, the same as for a call.</li>
+    <li>The job board opens: open offers on top, your people working abroad below.</li>
+    <li>Offers come from two pools: <strong>local</strong> contracts from real settlements within 25 world tiles of you, and <strong>distant</strong> off-world employers - war fleets, spacer cities, orbital stations - that exist only as flavor.</li>
+    <li>The board holds 4 to 6 offers and gains a new one every 2 days. Untaken offers expire after 10 days; a contract you have taken never expires on its own.</li>
+  </ol>
+  <p class="note">Local employers carry diplomatic weight. Distant ones have no faction to anger.</p>
+</section>
+
+<section id="contracts">
+  <h2>Contracts</h2>
+  <p>Each contract is a job profile: the skills it values, the skills it requires, how many workers it takes (some take one shepherd, a fleet takes 3-5), how dangerous it is, and what it pays. The mod ships 22 types, from strawberry farming to corvette command.</p>
+  <ul>
+    <li>Every colonist is scored against the job's skill weights. A poor fit (below 25%) or a missing required skill means rejection; the rest earn pay scaled by their fit, from 75% to 150% of the base rate.</li>
+    <li>Only free, adult, walking colonists on your maps can be sent - no prisoners, slaves or animals.</li>
+    <li>Sent colonists are mothballed off-screen with all their gear: no mood, no needs, no rescue missions. They come back with everything, scars included.</li>
+  </ul>
+  <p class="note">Example: the war fleet crew wants shooters and intellectuals of 6+, pays 900 silver per worker per delivery, and is deadly.</p>
+</section>
+
+<section id="pay">
+  <h2>Pay deliveries</h2>
+  <p>Every few days (per contract, 3-5) the employer delivers the pooled pay for all its workers, in the contract's own currency:</p>
+  <ul>
+    <li>Silver for fleets, bounty hunters and office clerks.</li>
+    <li>Milk from the shepherds, steel from the miners, berries from the farms, industrial medicine from the town doctor.</li>
+  </ul>
+  <p>Spacer and distant employers deliver by drop pod. Lower-tech locals send a courier who walks in, hands the goods over and leaves.</p>
+</section>
+
+<section id="danger">
+  <h2>Danger</h2>
+  <p>Every contract carries a danger tier, and the exact daily odds are shown on the board before anyone leaves:</p>
+  <table>
+    <thead><tr><th>Daily odds per worker</th><th class="num">Minor injury</th><th class="num">Serious injury</th><th class="num">Death</th><th class="num">Stays forever</th></tr></thead>
+    <tbody>
+      <tr><td>Safe</td><td class="num">0.15%</td><td class="num">0.08%</td><td class="num">0.02%</td><td class="num">0.005%</td></tr>
+      <tr><td>Risky</td><td class="num">0.6%</td><td class="num">0.3%</td><td class="num">0.1%</td><td class="num">0.01%</td></tr>
+      <tr><td>Deadly</td><td class="num">1.5%</td><td class="num">0.8%</td><td class="num">0.35%</td><td class="num">0.02%</td></tr>
+    </tbody>
+  </table>
+  <dl class="rules">
+    <dt>Minor injuries</dt>
+    <dd>Are applied silently and ride home with the worker whenever they return.</dd>
+    <dt>Serious injury</dt>
+    <dd class="bad">Ends the contract: a letter arrives and the worker is shipped home, badly hurt, on the employer's regular transport.</dd>
+    <dt>Death</dt>
+    <dd class="bad">A letter arrives, and the worker is gone. Local employers lose 15 goodwill.</dd>
+    <dt>Conversion</dt>
+    <dd class="bad">Very rarely a worker makes a new life out there and never comes back. A letter tells you, and a parting gift rides the next delivery.</dd>
+    <dt>Employer gone</dt>
+    <dd class="bad">If a local employer turns hostile or is destroyed, its contracts end at once and its workers are sent home on the regular transports.</dd>
+  </dl>
+</section>
+
+<section id="recall">
+  <h2>Recall</h2>
+  <p>Break a contract at any time from the board. The penalty is your choice:</p>
+  <dl class="rules">
+    <dt>Silver fee</dt>
+    <dd>10 days of the worker's pay, from orbital trade beacon range. The return starts immediately.</dd>
+    <dt>Notice period</dt>
+    <dd class="good">Free: the worker serves 5 more days (pay continues), then starts home.</dd>
+  </dl>
+  <p>How they travel is the contract's own menu - a fleet's crew comes back on its shuttle, a shepherd walks home, and where it is offered a skip gate can be bought:</p>
+  <ul>
+    <li>On foot - free, a few days.</li>
+    <li>By shuttle - around 200 silver per worker, one day.</li>
+    <li>By skip gate - 800 to 1500 per worker, instant.</li>
+  </ul>
+  <p class="note">Breaking a local contract also costs 3 goodwill with the employer.</p>
+</section>
+
+<section id="xml">
+  <h2>Extending</h2>
+  <p>Contract types are plain XML <code>ContractDef</code>s - no code needed. Drop this into any mod's <code>Defs</code> folder:</p>
+  <p><code>&lt;Outsourcing.ContractDef&gt; ...slots, danger, pay thing and amount, skill weights, hard requirements, return options... &lt;/Outsourcing.ContractDef&gt;</code></p>
+  <p class="note">RimWorld 1.7 resolves custom def types by their full name, so the node must be <code>Outsourcing.ContractDef</code> even in your own mod. Removing a def mid-save is safe: its offers vanish and its workers are sent home.</p>
+</section>
+
+<section id="compat">
+  <h2>Compatibility</h2>
+  <ul>
+    <li>Works with modded comms consoles.</li>
+    <li>No Harmony, no dependencies. Pairs with Comm Recruiter - pawns flow both directions - but neither needs the other.</li>
+    <li>Save-safe to add and remove. Removing it mid-contract loses the deployed colonists (they stay off-screen world pawns).</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">Outsourcing by Bambaryla · <a href="https://github.com/bambaryla-mods/rimworldOutsourcing">GitHub</a>. Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</div>
+  <div class="wrap other-mods">
+    <p class="other-mods-title">Other Bamba Mods</p>
+    <ul>
+      <li><a href="https://bambaryla-mods.github.io/rimworldCommRecruiter/">Comm Recruiter</a></li>
+      <li><a href="https://bambaryla-mods.github.io/AllBambaArmors/">Armors For All Tech Levels</a> <a class="ws" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3787547731">Workshop</a></li>
+      <li><a href="https://bambaryla-mods.github.io/AllBambaGuns/">Guns For All Tech Levels</a> <a class="ws" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3782391721">Workshop</a></li>
+      <li><a href="https://bambaryla-mods.github.io/AllBambaMelee/">Melee Weapons For All Tech Levels</a> <a class="ws" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3726524693">Workshop</a></li>
+      <li><a href="https://bambaryla-mods.github.io/AllBambaTurrets/">Turrets For All Tech Levels</a> <a class="ws" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3800286808">Workshop</a></li>
+      <li><a href="https://bambaryla-mods.github.io/RimworldBeyondOurReach/">Beyond Our Reach</a> <a class="ws" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3844019895">Workshop</a></li>
+      <li><a href="https://bambaryla-mods.github.io/ResourceGeneratorFramework/">Resource Generator Framework</a> <a class="ws" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3844014591">Workshop</a></li>
+      <li><a href="https://bambaryla-mods.github.io/rimworldExpeditions/">Expeditions</a> <a class="ws" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3843741355">Workshop</a></li>
+      <li><a href="https://bambaryla-mods.github.io/RimworldTechLeveler/">Tech Leveler</a> <a class="ws" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3828217997">Workshop</a></li>
+      <li><a href="https://bambaryla-mods.github.io/EvenMoreLinkables/">Even More Linkables</a> <a class="ws" href="https://steamcommunity.com/sharedfiles/filedetails/?id=3536014093">Workshop</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+  // Underlines the tab of the section in view.
+  (function () {
+    var tabs = document.querySelectorAll('.tabs a');
+    if (!('IntersectionObserver' in window) || !tabs.length) return;
+    var byId = {};
+    tabs.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        tabs.forEach(function (a) { a.classList.toggle('on', a === byId[e.target.id]); });
+      });
+    }, { rootMargin: '-15% 0px -75% 0px' });
+    Object.keys(byId).forEach(function (id) {
+      var s = document.getElementById(id);
+      if (s) io.observe(s);
+    });
+  })();
+</script>
+</body>
+</html>

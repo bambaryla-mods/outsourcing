@@ -23,6 +23,8 @@
     <!-- Repo docs, specs and design artifacts, not part of the mod -->
     <exclude>README.md</exclude>
     <exclude>docs</exclude>
+    <!-- GitHub Pages site -->
+    <exclude>site</exclude>
     <!-- Publisher config itself -->
     <exclude>_PublisherPlus.xml</exclude>
     <!-- C# source and debug symbols; players only need the built DLL -->

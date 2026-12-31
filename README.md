@@ -2,6 +2,8 @@
 
 A RimWorld 1.7 mod. Send your colonists to work for others on indefinite contracts.
 
+Player guide: https://bambaryla-mods.github.io/rimworldOutsourcing/
+
 ## What it does
 
 - An **Outsourcing** button on every comms console opens a job board listing rotating job offers from two pools: real settlements near you on the world map, and distant off-world employers (war fleets, spacer cities, orbital stations) that exist only as flavor. The button needs a powered, usable console, like every other comms use.
