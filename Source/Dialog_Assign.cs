@@ -38,7 +38,7 @@ namespace Outsourcing
             Widgets.Label(inRect.TopPartPixels(32f), "OS_AssignTitle".Translate(d.label, employer));
             Text.Font = GameFont.Small;
 
-            Rect headRect = inRect.TopPartPixels(64f).BottomPartPixels(32f);
+            Rect headRect = inRect.TopPartPixels(64f).BottomPartPixels(42f);
             GUI.color = Color.grey;
             Widgets.Label(headRect, "OS_AssignHeader".Translate(slotsLeft, MainTabWindow_Outsourcing.DangerLabel(d), d.deliveryIntervalDays));
             GUI.color = Color.white;
@@ -66,7 +66,7 @@ namespace Outsourcing
             var footer = new Rect(inRect.x, inRect.yMax - 44f, inRect.width, 44f);
             bool canConfirm = selected.Count > 0 && selected.Count <= slotsLeft;
             Rect confirmRect = new Rect(footer.xMax - 210f, footer.y, 200f, 40f);
-            if (Widgets.ButtonText(confirmRect, "OS_ConfirmSend".Translate(selected.Count)))
+            if (Widgets.ButtonText(confirmRect, "OS_ConfirmSend".Translate(selected.Count), active: canConfirm))
             {
                 comp.Deploy(offer, selected.ToList(), map);
                 Close();
@@ -95,16 +95,17 @@ namespace Outsourcing
                 info = "OS_FitPay".Translate(Pct(fit), pay);
             }
 
-            Rect nameRect = row.LeftPartPixels(180f);
-            Widgets.Label(nameRect, name);
-            GUI.color = accepted ? Color.grey : ColorLibrary.RedReadable;
-            Widgets.Label(row.RightPartPixels(row.width - 190f), info);
-            GUI.color = Color.white;
-
+            // Checkbox first, then the name, then the info in its own column - the fit/pay text
+            // can never be covered by the checkbox this way.
             bool checkOn = selected.Contains(p);
-            Widgets.Checkbox(nameRect.xMax + 8f, row.y, ref checkOn, 24f, !canPick && !checkOn);
+            Widgets.Checkbox(row.x, row.y + 5f, ref checkOn, 24f, !canPick && !checkOn);
             if (checkOn) selected.Add(p);
             else selected.Remove(p);
+
+            Widgets.Label(new Rect(row.x + 32f, row.y, 210f, RowHeight), name);
+            GUI.color = accepted ? Color.grey : ColorLibrary.RedReadable;
+            Widgets.Label(new Rect(row.x + 250f, row.y, row.width - 250f, RowHeight), info);
+            GUI.color = Color.white;
 
             TooltipHandler.TipRegion(row, new TipSignal(
                 "OS_FitDetail".Translate(Pct(fit), d.weights?.Select(w => w.skill.LabelCap + " " + w.weight).ToLineList() ?? "-")

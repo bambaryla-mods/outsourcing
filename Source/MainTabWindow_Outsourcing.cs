@@ -60,10 +60,8 @@ namespace Outsourcing
             Vector2 workersEdge = new Vector2(deployedRect.xMax, deployedRect.y + deployedRect.height * 0.5f);
             DrawDashed(shipAnchor, offersEdge);
             DrawDashed(planetAnchor, workersEdge);
-            GUI.color = Color.grey;
-            Widgets.Label(new Rect(shipAnchor.x - 90f, shipAnchor.y - 26f, 180f, 22f), "OS_PtrOffers".Translate());
-            Widgets.Label(new Rect(planetAnchor.x - 90f, planetAnchor.y + 6f, 180f, 22f), "OS_PtrLocals".Translate());
-            GUI.color = Color.white;
+            DrawPointerCaption((shipAnchor + offersEdge) / 2f, "OS_PtrOffers".Translate());
+            DrawPointerCaption((planetAnchor + workersEdge) / 2f, "OS_PtrLocals".Translate());
 
             DrawOffers(offersRect.ContractedBy(6f), comp, hasConsole);
             DrawDeployed(deployedRect.ContractedBy(6f), comp);
@@ -89,6 +87,23 @@ namespace Outsourcing
                 Vector2 p1 = Vector2.Lerp(a, b, (i + 1.3f) / segments);
                 Widgets.DrawLine(p0, p1, PointerColor, 2f);
             }
+        }
+
+        /// <summary>A label on a dark chip sitting on the pointer line, like a caption on a connector:
+        /// the line passes under the chip instead of through the text.</summary>
+        private static void DrawPointerCaption(Vector2 at, string text)
+        {
+            Vector2 size = Text.CalcSize(text);
+            var chip = new Rect(at.x - size.x / 2f - 8f, at.y - size.y / 2f - 4f, size.x + 16f, size.y + 8f);
+            Color prev = GUI.color;
+            GUI.color = PanelFill;
+            GUI.DrawTexture(chip, BaseContent.WhiteTex);
+            GUI.color = PanelEdge;
+            Widgets.DrawBox(chip);
+            GUI.color = prev;
+            Text.Anchor = TextAnchor.MiddleCenter;
+            Widgets.Label(chip, text);
+            Text.Anchor = TextAnchor.UpperLeft;
         }
 
         private void DrawOffers(Rect rect, GameComponent_Outsourcing comp, bool hasConsole)

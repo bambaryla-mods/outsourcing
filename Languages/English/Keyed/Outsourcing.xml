@@ -19,7 +19,7 @@
   <OS_Send>Send workers</OS_Send>
   <OS_Full>All slots filled</OS_Full>
   <OS_AssignTitle>{0} for {1}</OS_AssignTitle>
-  <OS_AssignHeader>Slots left: {0} · {1} · one pay delivery every {2} days while workers are out there.</OS_AssignHeader>
+  <OS_AssignHeader>Slots left: {0} · {1} · one pay delivery every {2} days</OS_AssignHeader>
   <OS_NoEligible>No eligible colonists on this map. Only free, adult, walking colonists can be sent.</OS_NoEligible>
   <OS_FitPay>Fit {0} · earns {1} per delivery</OS_FitPay>
   <OS_PoorFit>Poor fit ({0})</OS_PoorFit>
